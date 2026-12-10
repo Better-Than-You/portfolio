@@ -7,7 +7,7 @@ Every checkbox is one commit on `main`, made by a subagent ([H] Haiku for mechan
 - [x] 1.1 [H] Commit the OpenSpec setup and this plan (`openspec/`, `.claude/`, `.agents/`); verify `git status` is clean — `chore(openspec): add OpenSpec setup and portfolio plan`
 - [x] 1.2 [H] Run `npm install`, add `package-lock.json`, confirm lint and build pass on the untouched template — `chore: add lockfile`
 - [x] 1.3 [H] Remove `@google/genai`, rename package to `sujatro-portfolio`; verify `grep -r genai src` is empty — `chore: drop unused Gemini SDK and rename package`
-- [ ] 1.4 [H] Move `public/assets/aistudio/*` to `docs/design-refs/`, delete `.aistudio/`; verify `dist/` has no `aistudio` folder — `chore: move design references out of the build`
+- [x] 1.4 [H] Move `public/assets/aistudio/*` to `docs/design-refs/`, delete `.aistudio/`; verify `dist/` has no `aistudio` folder — `chore: move design references out of the build`
 - [ ] 1.5 [H] Change the storage key in `src/engine/state.ts` to `sujatro.portfolio.v1`; verify with grep — `chore: rename localStorage key`
 
 ## 2. Identity (portfolio-identity)
