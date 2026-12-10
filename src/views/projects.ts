@@ -19,7 +19,7 @@ export function renderProjectsArchive(main: HTMLElement): void {
         <div class="col-5-12">
           <h1 class="t-h1" tabindex="-1">AI, Data Science &amp; Linux Builds</h1>
           <p class="t-body" style="margin-top:14px;">
-            Filter across machine learning pipelines, statistical forecasting, Linux administration, and Rust/POSIX command-line utilities.
+            Filter across offline voice and Linux tooling, retrieval and transformer models, benchmark-driven evaluation, and full-stack apps.
           </p>
         </div>
       </div>
@@ -224,7 +224,7 @@ export function renderProjectDetail(main: HTMLElement, projectId: string): void 
 
       <div class="grid">
         <div class="col-full">
-          <div class="spec-metrics-grid">
+          <div class="spec-metrics-grid" style="--metric-cols:${Math.min(Math.max(p.metrics.length, 1), 4)};">
             ${p.metrics
               .map(
                 (m) => `
@@ -253,6 +253,12 @@ export function renderProjectDetail(main: HTMLElement, projectId: string): void 
 
           <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;">
             <button type="button" class="btn-primary btn-sm t-small" id="detail-run-cli"><span>Run '${esc(p.demoCommand)}' in CLI</span></button>
+            ${
+              p.demoUrl
+                ? `<a class="btn-secondary btn-sm t-small" href="${esc(p.demoUrl)}" target="_blank" rel="noopener">Live demo ↗</a>`
+                : ""
+            }
+            <a class="btn-secondary btn-sm t-small" href="${esc(p.repoUrl)}" target="_blank" rel="noopener">View source on GitHub ↗</a>
             <a class="btn-secondary btn-sm t-small" href="#/contact">Ask about this build</a>
           </div>
         </div>

@@ -1463,9 +1463,17 @@ html:not(.motion-on) .btn-primary:not(:disabled):hover::before {
   border-left: var(--rule);
 }
 
+/* An odd last tile spans the row so 3 tiles never leave a gap on 2 columns */
+.spec-metrics-grid > .spec-metric-box:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 @media (min-width: 1024px) {
   .spec-metrics-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--metric-cols, 4), minmax(0, 1fr));
+  }
+  .spec-metrics-grid > .spec-metric-box:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 }
 
