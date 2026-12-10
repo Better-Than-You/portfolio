@@ -53,15 +53,15 @@ export const SKILL_DEX: SkillDexEntry[] = [
     dexNumber: "#137",
     pokemonName: "Porygon",
     speciesTitle: "Virtual Tensor Pokémon",
-    skillName: "PyTorch & Deep Learning",
+    skillName: "PyTorch, Transformers & PEFT/LoRA",
     domain: "ml",
     types: ["Psychic", "Normal"],
     catchRate: 0.7,
-    baseStats: { proficiency: 92, systems: 86, production: 84, speed: 88 },
+    baseStats: { proficiency: 78, systems: 55, production: 62, speed: 68 },
     description:
-      "Constructed entirely from crisp tensors and computational graphs. Drives custom training loops, mixed-precision fine-tuning, and ONNX quantization.",
-    effectiveAgainst: "Unstructured text, vanishing gradients, slow inference loops.",
-    relatedProjectIds: ["kernel-rag", "quant-eval", "torchbench-cuda", "transit-cast"],
+      "Fine-tuning with PyTorch and Hugging Face Transformers. In Smart MCQ Solver I compared BERT, RoBERTa and DeBERTa-v3 on 2,000 five-option questions, ensembled them, and tried LoRA.",
+    effectiveAgainst: "Untuned baselines, single-model guesses, overfitting on small datasets.",
+    relatedProjectIds: ["smart-mcq"],
     stageBg: "#F3ACF0",
     palette: {
       K: "#0A0A0A",
@@ -90,14 +90,14 @@ export const SKILL_DEX: SkillDexEntry[] = [
     ],
     reactions: {
       hero: "Porygon synced with the hero pixel matrix. Click the banner to morph it!",
-      about: "Porygon approves of reproducible Linux ML workstations.",
-      numbers: "Porygon counted all 12 builds. Zero NaN losses detected.",
-      domains: "Psychic-type Machine Learning is super effective on noisy datasets.",
-      projects: "Porygon scanned the selected builds. Inspect KernelRAG or QuantEval!",
+      about: "Porygon likes that the deep learning coursework turned into real fine-tuning runs.",
+      numbers: "Porygon counted the models compared in Smart MCQ Solver. BERT, RoBERTa and DeBERTa-v3, all logged.",
+      domains: "Psychic-type AI & LLM Systems: fine-tuned transformers sit right next to the RAG work.",
+      projects: "Porygon scanned the builds. Inspect Smart MCQ Solver for the model comparison!",
       pokedex: "Porygon feels right at home inside the Skill Dex.",
       poster: "Porygon senses hidden sprites tucked inside the pattern weave...",
       terminal: "Porygon is waiting in stdout. Try running 'scan' or 'neofetch'!",
-      contact: "Porygon verified all contact endpoints. Ready for recruiter handshake."
+      contact: "Porygon checked the links. Open to AI/ML internships."
     }
   },
   {
@@ -105,15 +105,15 @@ export const SKILL_DEX: SkillDexEntry[] = [
     dexNumber: "#479",
     pokemonName: "Rotom",
     speciesTitle: "Plasma Daemon Pokémon",
-    skillName: "Linux & systemd Ops",
+    skillName: "Linux, shell & Hyprland",
     domain: "linux",
     types: ["Electric", "Ghost"],
     catchRate: 0.65,
-    baseStats: { proficiency: 94, systems: 96, production: 90, speed: 92 },
+    baseStats: { proficiency: 85, systems: 72, production: 60, speed: 80 },
     description:
-      "Inhabits kernels, init systems, and homelab nodes. Handles Arch/Debian administration, systemd timers, journald triage, and cgroup resource limits.",
-    effectiveAgainst: "Flaky deployments, zombie processes, mysterious boot failures.",
-    relatedProjectIds: ["nix-dot-lab", "systemd-cage", "log-sieve", "syspulse-tui"],
+      "Daily driver on CachyOS with Hyprland and fish, plus a Teaching Assistant seat for System Commands (SE2001) at IIT Madras. I write my own small Arch tools and mentor 10+ students on shell, VMs and regex.",
+    effectiveAgainst: "Mystery shell errors, broken regex, first-time VM setups.",
+    relatedProjectIds: ["dex"],
     stageBg: "#A98BF7",
     palette: {
       K: "#0A0A0A",
@@ -142,14 +142,14 @@ export const SKILL_DEX: SkillDexEntry[] = [
     ],
     reactions: {
       hero: "Rotom jumped into the framebuffer! Everything running at 60Hz.",
-      about: "Arch Linux + systemd + Proxmox: Rotom's favorite habitat.",
-      numbers: "Rotom checked system telemetry. All services active (running).",
-      domains: "Electric-type Linux Systems keep the entire stack humming.",
-      projects: "Rotom patched NixDotLab and LogSieve without a reboot.",
-      pokedex: "Rotom can possess any daemon in this Skill Dex.",
-      poster: "Rotom crackles near the Basket Weave tile—try clicking it 3 times!",
-      terminal: "Rotom has root prompt energy. Type 'scan' to find wild tools!",
-      contact: "Rotom verified the SSH fingerprint. Zero packet loss."
+      about: "CachyOS, Hyprland and fish: Rotom's favourite habitat, and the one the TA sessions run on.",
+      numbers: "Rotom checked the telemetry. Six projects listed, all services active (running).",
+      domains: "Electric-type Linux & C++ Systems: Dex lives here.",
+      projects: "Rotom hopped into Dex, the offline voice launcher for Hyprland.",
+      pokedex: "Rotom can possess any entry in this Skill Dex.",
+      poster: "Rotom crackles near the Basket Weave tile. Try clicking it 3 times!",
+      terminal: "Rotom has shell prompt energy. Type 'scan' to find wild skills!",
+      contact: "Rotom checked the contact links. Email, GitHub, LinkedIn and Kaggle all respond."
     }
   },
   {
@@ -157,15 +157,15 @@ export const SKILL_DEX: SkillDexEntry[] = [
     dexNumber: "#376",
     pokemonName: "Metagross",
     speciesTitle: "Supercomputer Pokémon",
-    skillName: "Distributed ML & GPU Compute",
+    skillName: "On-device AI (llama.cpp, ONNX, sherpa-onnx, GGUF)",
     domain: "ml",
     types: ["Steel", "Psychic"],
     catchRate: 0.45,
-    baseStats: { proficiency: 88, systems: 92, production: 86, speed: 82 },
+    baseStats: { proficiency: 80, systems: 72, production: 65, speed: 70 },
     description:
-      "Four linked neural cores operating as one compute node. Powers CUDA profiling, quantized inference benchmarking, and multi-GPU batch scheduling.",
-    effectiveAgainst: "VRAM OOM crashes, unbatched inference bottlenecks, thermal throttling.",
-    relatedProjectIds: ["quant-eval", "torchbench-cuda", "syspulse-tui"],
+      "Four linked cores running models locally. Dex runs Silero VAD and Parakeet 0.6B (INT8, sherpa-onnx) plus a Qwen 0.8B GGUF model in llama.cpp, with no audio or text leaving the machine.",
+    effectiveAgainst: "Cloud round trips, always-on microphones that phone home, oversized models.",
+    relatedProjectIds: ["dex"],
     stageBg: "#2370E8",
     palette: {
       K: "#0A0A0A",
@@ -193,31 +193,31 @@ export const SKILL_DEX: SkillDexEntry[] = [
       "................"
     ],
     reactions: {
-      hero: "Metagross allocated 4 tensor cores to render this viewport.",
-      about: "Metagross respects disciplined hardware-aware engineering.",
-      numbers: "Four linked brains confirm the benchmark numbers check out.",
-      domains: "Steel + Psychic: compute efficiency meets deep learning rigor.",
-      projects: "Metagross benchmarked 24 quantized models with zero thermal throttle.",
-      pokedex: "Base stat total looking solid across the entire engineering party.",
-      poster: "Metagross calculated a 99.4% chance of hidden patterns on this wall.",
-      terminal: "Metagross is profiling your shell latency. Sub-millisecond.",
-      contact: "Metagross recommends reaching out for AI Engineering roles."
+      hero: "Metagross allocated all four cores to render this viewport locally.",
+      about: "Metagross respects AI that runs on your own machine.",
+      numbers: "Four linked brains confirm Dex's models run fully offline.",
+      domains: "Steel + Psychic: small quantised models that fit on a laptop.",
+      projects: "Metagross loaded Parakeet INT8 and Qwen 0.8B for Dex. Zero network calls.",
+      pokedex: "Base stat total looks modest and honest across the party.",
+      poster: "Metagross calculated a good chance of hidden patterns on this wall.",
+      terminal: "Metagross is profiling your shell latency. Try 'inspect metagross'.",
+      contact: "Metagross recommends reaching out for on-device and applied AI roles."
     }
   },
   {
     id: "magnemite",
     dexNumber: "#081",
     pokemonName: "Magnemite",
-    speciesTitle: "Packet Filter Pokémon",
-    skillName: "Networking, SSH & nftables",
+    speciesTitle: "Ring Buffer Pokémon",
+    skillName: "Concurrency & real-time audio",
     domain: "linux",
     types: ["Electric", "Steel"],
     catchRate: 0.78,
-    baseStats: { proficiency: 86, systems: 91, production: 85, speed: 84 },
+    baseStats: { proficiency: 68, systems: 66, production: 55, speed: 70 },
     description:
-      "Balances WireGuard tunnels, firewall zones, and SSH bastion configs with atomic precision and zero dropped packets.",
-    effectiveAgainst: "Misconfigured ports, accidental SSH lockouts, exposed dev sockets.",
-    relatedProjectIds: ["netguard-nft", "nix-dot-lab"],
+      "Keeps a live microphone stream moving. Dex captures 16 kHz audio into a lock-free single-producer ring buffer and drains it on a worker thread for voice detection and speech recognition.",
+    effectiveAgainst: "Dropped audio frames, blocked UI threads, locks in the audio path.",
+    relatedProjectIds: ["dex"],
     stageBg: "#22C98A",
     palette: {
       K: "#0A0A0A",
@@ -245,9 +245,9 @@ export const SKILL_DEX: SkillDexEntry[] = [
       "................"
     ],
     reactions: {
-      hero: "Magnemite locked onto port 3000. All packets clean.",
-      projects: "NetGuard-NFT passed dry-run validation with zero lockouts.",
-      terminal: "Magnemite is listening on eth0. Run 'scan' to ping wild sprites!",
+      hero: "Magnemite locked onto the mic stream. All frames clean.",
+      projects: "Magnemite passed audio through Dex's lock-free ring buffer without a drop.",
+      terminal: "Magnemite is listening on the mic buffer. Run 'scan' to ping wild sprites!",
       poster: "Magnemite detects electromagnetic anomalies in the Cross Weave."
     }
   },
@@ -256,15 +256,15 @@ export const SKILL_DEX: SkillDexEntry[] = [
     dexNumber: "#065",
     pokemonName: "Alakazam",
     speciesTitle: "Inference Pokémon",
-    skillName: "NLP, RAG & LLM Systems",
+    skillName: "RAG & retrieval (ChromaDB, FAISS, rerankers)",
     domain: "ml",
     types: ["Psychic"],
     catchRate: 0.52,
-    baseStats: { proficiency: 90, systems: 82, production: 86, speed: 94 },
+    baseStats: { proficiency: 82, systems: 60, production: 70, speed: 66 },
     description:
-      "High-IQ semantic indexing, hybrid BM25 + dense vector retrieval, structured prompt evaluation, and grounded citation pipelines.",
-    effectiveAgainst: "Hallucinated citations, bloated context windows, stale knowledge bases.",
-    relatedProjectIds: ["kernel-rag", "quant-eval"],
+      "Retrieval pipelines that cite their sources. Live News RAG combines BM25 and vector search in ChromaDB with a cross-encoder reranker, and Hit@1 on 94 questions moved from 0.883 to 0.957.",
+    effectiveAgainst: "Uncited answers, stale indexes, retrieval that misses the right article.",
+    relatedProjectIds: ["live-news-rag"],
     stageBg: "#D873B3",
     palette: {
       K: "#0A0A0A",
@@ -292,8 +292,8 @@ export const SKILL_DEX: SkillDexEntry[] = [
       "....KKK...KKK..."
     ],
     reactions: {
-      hero: "Alakazam indexed every pixel on this page in 42 milliseconds.",
-      projects: "KernelRAG fuses BM25 with ONNX embeddings for 0.91 MRR@5.",
+      hero: "Alakazam indexed every pixel on this page.",
+      projects: "Alakazam fused BM25 with vector search in Live News RAG. Inspect it!",
       terminal: "Alakazam predicts your next command before you press Tab."
     }
   },
@@ -301,16 +301,16 @@ export const SKILL_DEX: SkillDexEntry[] = [
     id: "scizor",
     dexNumber: "#212",
     pokemonName: "Scizor",
-    speciesTitle: "Zero-Cost CLI Pokémon",
-    skillName: "Rust & High-Speed Tooling",
-    domain: "tools",
+    speciesTitle: "Steel Claw Pokémon",
+    skillName: "C++20 & Qt6/QML",
+    domain: "linux",
     types: ["Steel", "Bug"],
     catchRate: 0.55,
-    baseStats: { proficiency: 85, systems: 90, production: 84, speed: 95 },
+    baseStats: { proficiency: 75, systems: 70, production: 58, speed: 72 },
     description:
-      "Slices through gigabyte traces and `/proc` metrics with memory-safe Rust binaries, Ratatui dashboards, and millisecond startup times.",
-    effectiveAgainst: "Sluggish wrapper scripts, race conditions, bloated Electron monitors.",
-    relatedProjectIds: ["syspulse-tui", "netguard-nft", "torchbench-cuda", "pokeshell-cli"],
+      "Modern C++ with a Qt6/QML front end. Dex is a C++20 desktop app with a small footprint, 9 QtTest suites and CMake builds shipped through GitHub Actions releases.",
+    effectiveAgainst: "Slow startup, untested native code, bloated desktop apps.",
+    relatedProjectIds: ["dex"],
     stageBg: "#FF5A5A",
     palette: {
       K: "#0A0A0A",
@@ -338,9 +338,9 @@ export const SKILL_DEX: SkillDexEntry[] = [
       "...KKK....KKK..."
     ],
     reactions: {
-      hero: "Scizor compiled the entire portfolio with zero warnings.",
-      projects: "SysPulse-TUI boots in 11ms and sips 0.5% CPU.",
-      terminal: "Scizor loves fast CLI flags. Try 'projects tools'."
+      hero: "Scizor compiled the portfolio with zero warnings.",
+      projects: "Scizor built Dex with C++20 and Qt6. Inspect it for the architecture!",
+      terminal: "Scizor loves fast CLI flags. Try 'projects linux'."
     }
   },
   {
@@ -348,15 +348,15 @@ export const SKILL_DEX: SkillDexEntry[] = [
     dexNumber: "#025",
     pokemonName: "Pikachu",
     speciesTitle: "Automation Pokémon",
-    skillName: "Python & FastAPI Services",
+    skillName: "Python, FastAPI & Flask",
     domain: "tools",
     types: ["Electric"],
     catchRate: 0.8,
-    baseStats: { proficiency: 96, systems: 84, production: 92, speed: 93 },
+    baseStats: { proficiency: 85, systems: 60, production: 72, speed: 80 },
     description:
-      "The dependable glue of modern AI engineering: typed Python 3.12, async FastAPI microservices, pytest harnesses, and rapid prototyping.",
-    effectiveAgainst: "Manual repetitive tasks, fragile notebooks, untyped glue scripts.",
-    relatedProjectIds: ["quant-eval", "dotsync-sh", "pokeshell-cli"],
+      "The glue language for most of my work. Live News RAG serves answers through FastAPI, while Recovr and TrekBase are Flask APIs on SQLAlchemy.",
+    effectiveAgainst: "Repetitive tasks, hand-rolled spreadsheets, untested glue scripts.",
+    relatedProjectIds: ["live-news-rag", "recovr", "trekbase"],
     stageBg: "#F5B700",
     palette: {
       K: "#0A0A0A",
@@ -384,8 +384,8 @@ export const SKILL_DEX: SkillDexEntry[] = [
       "..KKK....KKK...."
     ],
     reactions: {
-      hero: "Pikachu sparked up Python 3.12 and FastAPI in record time!",
-      projects: "Typed Python + automated evals = super effective builds.",
+      hero: "Pikachu sparked up Python and Flask in record time!",
+      projects: "Python APIs behind Live News RAG, Recovr and TrekBase. Inspect any of them!",
       terminal: "Pika! Try catching more skills with 'scan' and 'catch'!"
     }
   },
@@ -393,16 +393,16 @@ export const SKILL_DEX: SkillDexEntry[] = [
     id: "gengar",
     dexNumber: "#094",
     pokemonName: "Gengar",
-    speciesTitle: "Sandbox Shadow Pokémon",
-    skillName: "Linux Security & Isolation",
-    domain: "linux",
+    speciesTitle: "Shadow Interface Pokémon",
+    skillName: "React/TS, Vue 3 & reverse engineering",
+    domain: "tools",
     types: ["Ghost", "Poison"],
     catchRate: 0.58,
-    baseStats: { proficiency: 84, systems: 91, production: 82, speed: 90 },
+    baseStats: { proficiency: 68, systems: 52, production: 58, speed: 64 },
     description:
-      "Audits attack surfaces from the shadows using rootless containers, seccomp filters, `systemd-analyze security`, and least-privilege policies.",
-    effectiveAgainst: "Overprivileged daemons, leaked env secrets, lateral container escapes.",
-    relatedProjectIds: ["systemd-cage", "netguard-nft", "log-sieve"],
+      "Front ends in React with TypeScript (Recovr) and Vue 3 (TrekBase), both talking to Flask APIs. Also reverse-engineered an old Nokia Java game, so I read other people's code for fun.",
+    effectiveAgainst: "Role-specific UIs, undocumented formats, old binaries nobody documents.",
+    relatedProjectIds: ["recovr", "trekbase"],
     stageBg: "#A98BF7",
     palette: {
       K: "#0A0A0A",
@@ -430,25 +430,25 @@ export const SKILL_DEX: SkillDexEntry[] = [
       "..KKK......KKK.."
     ],
     reactions: {
-      hero: "Gengar audited the CSP and systemd sandboxes. All locked down.",
-      projects: "Systemd-Cage dropped daemon exposure scores from 9.2 to 1.6.",
-      terminal: "Gengar lurks in /var/log/auth.log. Try 'eggs' for secret hints."
+      hero: "Gengar slipped into the hero banner and rearranged a pixel.",
+      projects: "Gengar haunts the React UI in Recovr and the Vue app in TrekBase.",
+      terminal: "Gengar lurks in the history. Try 'eggs' for secret hints."
     }
   },
   {
     id: "bulbasaur",
     dexNumber: "#001",
     pokemonName: "Bulbasaur",
-    speciesTitle: "Data Pipeline Pokémon",
-    skillName: "Polars, SQL & DuckDB ETL",
+    speciesTitle: "Seed Data Pokémon",
+    skillName: "Pandas, NumPy & evaluation (Hit@k, MRR, seeded benchmarks)",
     domain: "data",
     types: ["Grass", "Poison"],
     catchRate: 0.78,
-    baseStats: { proficiency: 93, systems: 85, production: 90, speed: 87 },
+    baseStats: { proficiency: 75, systems: 55, production: 60, speed: 62 },
     description:
-      "Turns raw gigabytes of messy Parquet, CSV, and TimescaleDB streams into clean analytical tables with vectorized Polars and DuckDB SQL.",
-    effectiveAgainst: "Slow pandas `.apply()` loops, schema drift, OOM joins.",
-    relatedProjectIds: ["drift-watch", "transit-cast"],
+      "Evaluation before opinions. Live News RAG is scored with Hit@k and MRR on a fixed question set, and Battle Policy runs a seeded harness over 27,000 simulated battles with held-out seeds.",
+    effectiveAgainst: "Anecdotal results, unseeded runs, changes that only help on one example.",
+    relatedProjectIds: ["live-news-rag", "battle-policy"],
     stageBg: "#2BA676",
     palette: {
       K: "#0A0A0A",
@@ -476,9 +476,9 @@ export const SKILL_DEX: SkillDexEntry[] = [
       "................"
     ],
     reactions: {
-      hero: "Bulbasaur vectorized the entire dataset with Polars LazyFrames.",
-      projects: "DriftWatch crunches 12M rows in 3.1 seconds on one VM.",
-      terminal: "Bulbasaur loves clean SQL queries. Run 'skills' to inspect!"
+      hero: "Bulbasaur planted a seeded benchmark in the pixel grid.",
+      projects: "Bulbasaur benchmarked Battle Policy across 11 policy versions.",
+      terminal: "Bulbasaur loves clean evaluation. Run 'skills' to inspect!"
     }
   },
   {
@@ -486,15 +486,15 @@ export const SKILL_DEX: SkillDexEntry[] = [
     dexNumber: "#133",
     pokemonName: "Eevee",
     speciesTitle: "Adaptive Model Pokémon",
-    skillName: "Scikit-Learn & Stats",
+    skillName: "scikit-learn, LightGBM, XGBoost & ensembling",
     domain: "data",
     types: ["Normal"],
     catchRate: 0.75,
-    baseStats: { proficiency: 91, systems: 80, production: 88, speed: 86 },
+    baseStats: { proficiency: 72, systems: 50, production: 58, speed: 65 },
     description:
-      "Evolves to fit any modeling problem—from Bayesian A/B testing and calibration curves to LightGBM ensembles and Isolation Forests.",
-    effectiveAgainst: "Overfitted neural nets on small tabular data, p-hacking, leakage.",
-    relatedProjectIds: ["transit-cast", "drift-watch", "log-sieve"],
+      "Classic models and ensembles for tabular and mixed problems. In Smart MCQ Solver I ensembled BERT, RoBERTa and a custom BPE model, and Battle Policy compared 38 team candidates and 11 policy versions.",
+    effectiveAgainst: "Over-engineered models, single-model fragility, untested tweaks.",
+    relatedProjectIds: ["smart-mcq", "battle-policy"],
     stageBg: "#F3ACF0",
     palette: {
       K: "#0A0A0A",
@@ -522,8 +522,8 @@ export const SKILL_DEX: SkillDexEntry[] = [
       "................"
     ],
     reactions: {
-      hero: "Eevee adapts cleanly between tabular ML, stats, and forecasting.",
-      projects: "Strong baselines first! TransitCast beat ARIMA by 21.4%.",
+      hero: "Eevee adapts cleanly between ML approaches.",
+      projects: "Eevee compared models in Smart MCQ Solver and Battle Policy.",
       terminal: "Eevee is curious about your next terminal command."
     }
   },
@@ -531,16 +531,16 @@ export const SKILL_DEX: SkillDexEntry[] = [
     id: "magnezone",
     dexNumber: "#462",
     pokemonName: "Magnezone",
-    speciesTitle: "Reproducible Build Pokémon",
-    skillName: "Docker, Podman & Nix",
-    domain: "linux",
+    speciesTitle: "Pipeline Automation Pokémon",
+    skillName: "Automation & CI (n8n, LM Studio, GitHub Actions, Docker)",
+    domain: "tools",
     types: ["Electric", "Steel"],
     catchRate: 0.54,
-    baseStats: { proficiency: 87, systems: 94, production: 89, speed: 80 },
+    baseStats: { proficiency: 72, systems: 62, production: 68, speed: 60 },
     description:
-      "Eliminates 'works on my machine' forever using declarative Nix flakes, rootless Podman containers, and deterministic multi-stage builds.",
-    effectiveAgainst: "Dependency hell, CUDA version drift, snowflakes servers.",
-    relatedProjectIds: ["nix-dot-lab", "systemd-cage", "dotsync-sh"],
+      "Gluing services together. Recovr runs allocation through n8n and a local LM Studio model, Live News RAG ingests news every 6 hours on GitHub Actions, and Dex ships tagged releases the same way.",
+    effectiveAgainst: "Manual hand-offs, stale data, unrepeatable releases.",
+    relatedProjectIds: ["recovr", "dex", "live-news-rag"],
     stageBg: "#2370E8",
     palette: {
       K: "#0A0A0A",
@@ -568,25 +568,25 @@ export const SKILL_DEX: SkillDexEntry[] = [
       "................"
     ],
     reactions: {
-      hero: "Magnezone pinned every dependency hash for bit-identical builds.",
-      projects: "NixDotLab restores a full CUDA workstation in 14 minutes.",
-      terminal: "Magnezone keeps the devShell deterministic."
+      hero: "Magnezone linked three pipelines to the pixel grid.",
+      projects: "Magnezone routed Recovr cases through n8n and a local LLM.",
+      terminal: "Magnezone keeps the pipeline running. Try 'projects tools'."
     }
   },
   {
     id: "snorlax",
     dexNumber: "#143",
     pokemonName: "Snorlax",
-    speciesTitle: "Warehouse & Batch Pokémon",
-    skillName: "PostgreSQL & Data Warehousing",
-    domain: "data",
+    speciesTitle: "Cache & Queue Pokémon",
+    skillName: "Databases & caching (SQLAlchemy, SQLite, Redis, Celery)",
+    domain: "tools",
     types: ["Normal"],
     catchRate: 0.48,
-    baseStats: { proficiency: 89, systems: 88, production: 91, speed: 72 },
+    baseStats: { proficiency: 70, systems: 58, production: 66, speed: 50 },
     description:
-      "Absorbs massive batch workloads without flinching: PostgreSQL indexing, TimescaleDB partitioning, Parquet compression, and Redis caching.",
-    effectiveAgainst: "Full table scans, lock contention, unpartitioned time-series tables.",
-    relatedProjectIds: ["drift-watch", "transit-cast"],
+      "Steady backend data work. TrekBase caches trek listings in Redis and sends daily reminders and a monthly report through Celery beat, while Recovr stores cases, timelines and audit logs with SQLAlchemy.",
+    effectiveAgainst: "Repeated slow queries, forgotten reminders, unlogged changes.",
+    relatedProjectIds: ["trekbase", "recovr"],
     stageBg: "#22C98A",
     palette: {
       K: "#0A0A0A",
@@ -613,8 +613,8 @@ export const SKILL_DEX: SkillDexEntry[] = [
       "..KK........KK.."
     ],
     reactions: {
-      hero: "Snorlax calmly indexed 68 million transit rows before lunch.",
-      projects: "TimescaleDB + composite B-tree indexes keep queries snooze-fast.",
+      hero: "Snorlax is napping on the hero banner.",
+      projects: "Snorlax cached TrekBase listings in Redis and woke Celery for the reminders.",
       terminal: "Snorlax is caching your command history."
     }
   }
@@ -658,7 +658,7 @@ export const EASTER_EGGS: EasterEggEntry[] = [
     id: "egg-unown-l",
     dexNumber: "#201-L",
     pokemonName: "Unown-L",
-    title: "Kernel Glyph",
+    title: "Unown Glyph",
     clue: "Shuffle the middle-right Cross Weave tile on the Home Poster Wall 3 times.",
     locationLabel: "Home → Poster Wall (Cross Weave)",
     types: ["Psychic"],
@@ -690,7 +690,7 @@ export const EASTER_EGGS: EasterEggEntry[] = [
     id: "egg-rotom-fan",
     dexNumber: "#479-F",
     pokemonName: "Rotom-Fan",
-    title: "Thermal Daemon",
+    title: "Fan Daemon",
     clue: "Shuffle the bottom-right Basket Weave tile on the Home Poster Wall 3 times.",
     locationLabel: "Home → Poster Wall (Basket Weave)",
     types: ["Electric", "Steel"],
