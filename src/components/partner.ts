@@ -146,6 +146,19 @@ export function openSkillModal(skillId: string): void {
   });
 }
 
+// Section-aware fallback lines, used when a partner has no reaction of its own for a section.
+const SECTION_REACTIONS: Record<string, (name: string) => string> = {
+  hero: (n) => `${n} is watching the SUJATRO grid. Click it to change the display!`,
+  about: (n) => `${n} read the About bit. A TA who runs voice models offline, noted.`,
+  numbers: (n) => `${n} counted the builds and the Dex. All of them offline-friendly.`,
+  domains: (n) => `${n} likes four tracks: AI, data, Linux and full-stack.`,
+  projects: (n) => `${n} scanned the builds. Dex and the cited-answer RAG look fun.`,
+  pokedex: (n) => `${n} feels at home in the Skill Dex.`,
+  poster: (n) => `${n} senses hidden sprites in the weave...`,
+  terminal: (n) => `${n} is waiting in the shell. Try 'neofetch' or 'scan'!`,
+  contact: (n) => `${n} says: Sujatro is open to AI/ML, data and software internships.`
+};
+
 // Reactive Pixel Partner Dock
 let partnerPopoverOpen = false;
 let bubbleVisible = true;
@@ -158,8 +171,8 @@ export function initPartnerWidget(): void {
     const partner = getSkillById(partnerId) || SKILL_DEX[0];
     return (
       partner.reactions[sectionKey] ||
-      partner.reactions.hero ||
-      `${partner.pokemonName} is monitoring ${partner.skillName}.`
+      SECTION_REACTIONS[sectionKey]?.(partner.pokemonName) ||
+      SECTION_REACTIONS.hero(partner.pokemonName)
     );
   }
 
