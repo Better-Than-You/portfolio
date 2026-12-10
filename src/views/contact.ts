@@ -64,12 +64,24 @@ export function renderContactView(main: HTMLElement): void {
               .join("")}
           </ul>
 
-          <div style="margin-top:28px;padding:16px;border:1px solid var(--ink);background:var(--paper);">
-            <div class="t-micro fw-600">Easy Customization Note</div>
-            <p class="t-micro" style="margin-top:6px;">
-              All placeholder identity fields (name, hero wordmark, university, email, Linux specs) live in a single <span class="t-mono">PROFILE_CONFIG</span> block so you can personalize this portfolio in under a minute.
-            </p>
-          </div>
+          <h2 class="t-lead" style="margin-top:40px;">Profile Sheet</h2>
+          <dl style="margin-top:14px;border-top:var(--rule);">
+            ${[
+              ["Education", `${PROFILE_CONFIG.degree}, ${PROFILE_CONFIG.university} (${PROFILE_CONFIG.graduationYear})`],
+              ["Role", "Teaching Assistant, System Commands (SE2001), IIT Madras BS programme"],
+              ["Location", PROFILE_CONFIG.location],
+              ...PROFILE_CONFIG.linuxSpecs.map((x) => [x.label, x.value])
+            ]
+              .map(
+                ([label, value]) => `
+              <div style="padding:10px 0;border-bottom:var(--rule);">
+                <dt class="t-micro">${esc(label)}</dt>
+                <dd class="t-small fw-600" style="margin:2px 0 0;">${esc(value)}</dd>
+              </div>
+            `
+              )
+              .join("")}
+          </dl>
         </div>
 
         <div class="col-7-12">

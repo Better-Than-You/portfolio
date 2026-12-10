@@ -37,7 +37,7 @@ Every checkbox is one commit on `main`, made by a subagent ([H] Haiku for mechan
 
 ## 6. Contact (contact-channel)
 
-- [ ] 6.1 [S] Replace the SSH row with a Kaggle row; verify copy buttons — `feat(contact): Kaggle link replaces SSH key`
+- [x] 6.1 [S] Replace the SSH row with a Kaggle row; verify copy buttons — `feat(contact): Kaggle link replaces SSH key`
 - [ ] 6.2 [S] Form submit opens an encoded `mailto:` with an honest confirmation and copyable address; validation still blocks a missing email; verify with `& ? #` and line breaks — `feat(contact): mailto form`
 
 ## 7. Docs and integration check
