@@ -20,7 +20,7 @@ export interface PersistedState {
   partnerMinimized: boolean;
 }
 
-const STORAGE_KEY = "alexml.portfolio.v1";
+const STORAGE_KEY = "sujatro.portfolio.v1";
 
 function prefersReducedMotion(): boolean {
   return (
