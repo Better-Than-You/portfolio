@@ -43,7 +43,7 @@ Every checkbox is one commit on `main`, made by a subagent ([H] Haiku for mechan
 
 ## 7. Docs and integration check
 
-- [ ] 7.1 [H] Rewrite `README.md` (what the site is, `npm run dev`, where to edit content); verify the commands run as written — `docs: README for local dev`
+- [x] 7.1 [H] Rewrite `README.md` (what the site is, `npm run dev`, where to edit content); verify the commands run as written — `docs: README for local dev`
 - [ ] 7.2 [H] Run lint, build, and the placeholder and achievement greps from the specs over `src/` and `dist/`; fix nothing, report results (no commit unless a fix task is added)
 - [ ] 7.3 Browser walk of all five routes at 375px and 1440px with no console errors; fixes go in `fix:` commits
 - [ ] 7.4 Show the user the rendered site and all new copy for approval

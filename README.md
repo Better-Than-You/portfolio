@@ -1,20 +1,30 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Sujatro Chakraborty — Portfolio
 
-# Run and deploy your AI Studio app
+Personal portfolio for AI/ML, data science and Linux work. The design is Swiss neo-brutalist on a pixel grid, with a Pokémon-themed Skill Dex, an interactive terminal and a pixel partner. Built with Vite and TypeScript, no framework, no backend.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/ace759b6-c795-4668-981b-b92984f95337
+Requires Node.js.
 
-## Run Locally
+```sh
+npm install        # install dependencies
+npm run dev        # dev server on http://localhost:3000
+npm run build      # static site written to dist/
+npm run lint       # type check (tsc --noEmit)
+```
 
-**Prerequisites:**  Node.js
+## Edit content
 
+- `src/data/profile.ts`: identity, links, hero, about, domains
+- `src/data/projects.ts`: projects
+- `src/data/pokedex.ts`: Skill Dex entries and Easter eggs
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The contact form opens a `mailto:` draft in the visitor's mail client. There is no server.
+
+## Design references
+
+See `docs/design-refs/`.
+
+## Plan
+
+See `openspec/changes/personalize-portfolio-sujatro/`.
