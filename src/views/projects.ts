@@ -274,7 +274,7 @@ export function renderProjectDetail(main: HTMLElement, projectId: string): void 
             ${relatedSkills
               .map(
                 (sk) => `
-              <button type="button" class="btn-secondary" style="height:auto;padding:10px 12px;justify-content:flex-start;gap:12px;text-align:left;" data-detail-skill="${esc(sk.id)}">
+              <button type="button" class="btn-secondary" style="height:auto;padding:10px 12px;justify-content:flex-start;gap:12px;text-align:left;white-space:normal;min-width:0;" data-detail-skill="${esc(sk.id)}">
                 <span style="width:40px;height:40px;background:${esc(sk.stageBg)};padding:3px;border:1px solid var(--ink);display:inline-flex;flex-shrink:0;">
                   ${spriteToSvg(sk.sprite, sk.palette)}
                 </span>
