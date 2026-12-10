@@ -19,6 +19,7 @@ export interface ProjectItem {
   highlights: string[];
   metrics: ProjectMetric[];
   repoUrl: string;
+  demoUrl?: string;
   demoCommand: string;
   relatedSkillIds: string[];
   featured: boolean;
@@ -26,382 +27,222 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "kernel-rag",
+    id: "dex",
     dexCode: "#001",
-    title: "KernelRAG — Offline Linux Man-Page & Docs Retriever",
-    domain: "ml",
-    pokemonType: "Psychic",
+    title: "Dex — Offline Voice Assistant for Linux",
+    domain: "linux",
+    pokemonType: "Electric",
     year: "2026",
-    stack: ["Python", "PyTorch", "Linux", "SQL"],
+    stack: ["C++", "Qt", "ONNX", "llama.cpp", "Linux"],
     summary:
-      "Hybrid BM25 + dense vector retrieval engine indexing 18,000 local Linux man-pages, kernel docs, and systemd specs with zero cloud calls.",
+      "Voice launcher for Wayland desktops in C++20/Qt6. Speech-to-text and a small LLM run fully offline, so no audio or text leaves the machine.",
     problem:
-      "Debugging obscure kernel flags or nftables rules offline or inside air-gapped lab VMs requires sifting through fragmented man-pages and mailing lists.",
-    architecture: `man-pages / kernel-docs (.rst, .gz)
+      "Voice assistants usually send audio to a cloud service. I wanted spoken commands and quick maths on my own Arch/Hyprland desktop with nothing going over the network.",
+    architecture: `Mic (16 kHz capture)
    │
-   ▼  Chunker (Section-aware AST parser)
-   ├──► SQLite FTS5 (BM25 lexical index)
-   └──► BGE-small-en-v1.5 (INT8 ONNX embeddings)
-             │
-             ▼  Reciprocal Rank Fusion (k=60)
-             └──► Local Llama.cpp / CLI citation pager`,
+   ▼  Lock-free SPSC ring buffer
+Worker thread: Silero VAD ──► Parakeet TDT 0.6B (INT8, sherpa-onnx)
+   │
+   ▼  Command engine (text normaliser)
+   ├──► commands.toml regex rules ──► desktop command
+   └──► unmatched maths ──► Qwen 0.8B (llama.cpp, GBNF JSON)
+             └──► deterministic parser fallback ──► clipboard`,
     highlights: [
-      "Runs entirely on CPU in under 190 MB RAM using INT8 quantized ONNX embeddings.",
-      "Preserves exact man-page section numbers and CLI flag tables during chunking.",
-      "Achieved 0.91 MRR@5 on a 400-question custom Linux sysadmin evaluation set."
+      "Runs Silero VAD and Parakeet 0.6B (INT8, ONNX) on a worker thread fed by a lock-free audio ring buffer.",
+      "Routes only unmatched maths phrases to Qwen 0.8B (llama.cpp) with grammar-constrained JSON output.",
+      "Falls back to a deterministic parser whenever the small LLM fails.",
+      "Wrote 9 QtTest suites and set up GitHub Actions CI with tagged releases."
     ],
     metrics: [
-      { label: "Indexed Docs", value: "18,400" },
-      { label: "P95 Query Latency", value: "42 ms" },
-      { label: "MRR@5 Eval", value: "0.91" },
-      { label: "RAM Footprint", value: "184 MB" }
+      { label: "Binary Size", value: "2.6 MB" },
+      { label: "Test Suites", value: "9" },
+      { label: "Speech Model", value: "0.6B INT8" },
+      { label: "LLM Cold Start", value: "316 ms" }
     ],
-    repoUrl: "https://github.com/alex-ml-sys/kernel-rag",
-    demoCommand: "inspect alakazam",
-    relatedSkillIds: ["alakazam", "porygon", "rotom"],
-    featured: true
-  },
-  {
-    id: "quant-eval",
-    dexCode: "#002",
-    title: "QuantEval — Consumer GPU LLM Quantization Harness",
-    domain: "ml",
-    pokemonType: "Psychic",
-    year: "2026",
-    stack: ["Python", "PyTorch", "Linux"],
-    summary:
-      "Reproducible benchmarking suite comparing FP16, GPTQ, AWQ, and GGUF Q4_K_M models across perplexity, tokens/sec, and VRAM spikes.",
-    problem:
-      "Student and indie ML teams rarely have accurate accuracy-vs-throughput curves for 3B–14B models on single 8GB–16GB GPUs.",
-    architecture: `YAML Eval Manifest ──► CUDA Sandbox Runner
-                           ├──► Perplexity & MMLU-Pro subset
-                           ├──► NVML telemetry sampler (20Hz)
-                           └──► Parquet results ──► Calibration plots`,
-    highlights: [
-      "Samples real-time GPU power, temperature, and peak allocator fragmentation via NVML.",
-      "Exports deterministic Parquet reports and Markdown comparison matrices.",
-      "Identified 18% throughput gains with KV-cache quantization at <0.4% accuracy drop."
-    ],
-    metrics: [
-      { label: "Models Profiled", value: "24" },
-      { label: "Quant Formats", value: "6" },
-      { label: "Telemetry Rate", value: "20 Hz" },
-      { label: "Peak Speedup", value: "2.7×" }
-    ],
-    repoUrl: "https://github.com/alex-ml-sys/quant-eval",
+    repoUrl: "https://github.com/Better-Than-You/dex/tree/showcase",
     demoCommand: "inspect metagross",
-    relatedSkillIds: ["porygon", "metagross", "pikachu"],
+    relatedSkillIds: ["metagross", "scizor", "rotom", "magnemite", "magnezone"],
     featured: true
   },
   {
-    id: "torchbench-cuda",
-    dexCode: "#003",
-    title: "TorchBench-CUDA — Operator Latency & Memory Profiler",
+    id: "live-news-rag",
+    dexCode: "#002",
+    title: "Live News RAG — Question Answering with Cited Sources",
     domain: "ml",
     pokemonType: "Psychic",
-    year: "2025",
-    stack: ["Python", "PyTorch", "Rust"],
+    year: "2026",
+    stack: ["Python", "FastAPI", "ChromaDB", "Streamlit", "GitHub Actions"],
     summary:
-      "Lightweight PyTorch hook + Rust trace parser highlighting attention bottlenecks, host-to-device stalls, and activation memory peaks.",
+      "News question-answering app that ingests RSS feeds and answers with cited sources, using hybrid search and a cross-encoder reranker.",
     problem:
-      "Full Chrome trace dumps from PyTorch Profiler frequently exceed 1 GB and stall browser viewers on student laptops.",
-    architecture: `PyTorch Autograd Hooks ──► Binary Ring Buffer
-                                  │
-                                  ▼  Rust Stream Aggregator
-                                  └──► Top-K Bottleneck TUI & CSV`,
+      "Answers about fast-moving news go stale or come without sources. This app keeps its own index fresh and shows where each answer came from.",
+    architecture: `RSS feeds ──► Scrape & de-duplicate articles
+                    │
+                    ▼  Chunk + embed (all-MiniLM-L6-v2)
+                 ChromaDB
+                    │
+                    ▼  BM25 + vector rank fusion
+                    └──► Cross-encoder reranker
+                              │
+                              ▼  LLM answer with cited sources
+                              └──► extractive fallback`,
     highlights: [
-      "Reduces raw profiler trace sizes by 94% using streaming aggregation in Rust.",
-      "Flags implicit CPU sync calls (`.item()`, unpinned DataLoader transfers) automatically."
+      "Built the question-answering app on RSS, ChromaDB and FastAPI; every answer cites its sources.",
+      "Raised Hit@1 from 0.883 to 0.957 on 94 questions with hybrid search and reranking.",
+      "Added 350+ tests and a 6-hourly ingestion job in GitHub Actions."
     ],
     metrics: [
-      { label: "Trace Compression", value: "94%" },
-      { label: "Parse Speed", value: "1.4 GB/s" },
-      { label: "Overhead", value: "<1.8%" },
-      { label: "Detected Sync Bugs", value: "19" }
+      { label: "Hit@1", value: "0.883 → 0.957" },
+      { label: "Eval Questions", value: "94" },
+      { label: "Tests", value: "350+" },
+      { label: "Ingestion", value: "Every 6 h" }
     ],
-    repoUrl: "https://github.com/alex-ml-sys/torchbench-cuda",
+    repoUrl: "https://github.com/Better-Than-You/Live-NewsFeed-RAG",
+    demoUrl: "https://live-newsfeed-rag-sujatro.streamlit.app/",
+    demoCommand: "inspect alakazam",
+    relatedSkillIds: ["alakazam", "pikachu", "bulbasaur", "magnezone"],
+    featured: true
+  },
+  {
+    id: "smart-mcq",
+    dexCode: "#003",
+    title: "Smart MCQ Solver — Transformer Question Answering",
+    domain: "ml",
+    pokemonType: "Psychic",
+    year: "2026",
+    stack: ["Python", "PyTorch", "Transformers", "Streamlit"],
+    summary:
+      "Fine-tuned transformers that pick the right answer among five options, compared across BERT, RoBERTa and DeBERTa-v3 and deployed as a Streamlit app.",
+    problem:
+      "Course project for Deep Learning and GenAI: predict the correct option A–E for a science question from 2,000 labelled examples.",
+    architecture: `Question + options A–E
+   │
+   ▼  Repeat prompt per option ──► Tokenise (truncate)
+AutoModelForMultipleChoice
+   (BERT / RoBERTa / DeBERTa-v3, custom BPE model)
+   │
+   ▼  Softmax over per-option logits
+   └──► Streamlit app: predicted option + confidence
+        (fine-tuned BERT served from Hugging Face Hub)`,
+    highlights: [
+      "Fine-tuned and compared BERT, RoBERTa and DeBERTa-v3 on 2,000 five-option science questions.",
+      "Ensembled BERT, RoBERTa and a custom BPE-tokenizer model.",
+      "Tested LoRA, FAISS retrieval and test-time augmentation; deployed on Streamlit with Hugging Face Hub."
+    ],
+    metrics: [
+      { label: "Training Questions", value: "2,000" },
+      { label: "Models Compared", value: "3" },
+      { label: "Answer Options", value: "5" }
+    ],
+    repoUrl: "https://github.com/Better-Than-You/smart-mcq-solver",
+    demoUrl: "https://dl-project-deployment-lomyoxy3rydyttxx4v9ccf.streamlit.app/",
     demoCommand: "inspect porygon",
-    relatedSkillIds: ["porygon", "scizor", "metagross"],
-    featured: false
+    relatedSkillIds: ["porygon", "eevee"],
+    featured: true
   },
   {
-    id: "drift-watch",
+    id: "battle-policy",
     dexCode: "#004",
-    title: "DriftWatch — Streaming Feature Drift & Calibration Suite",
+    title: "Battle Policy Competition — Simulation and Evaluation",
     domain: "data",
     pokemonType: "Grass",
     year: "2026",
-    stack: ["Python", "SQL", "Linux"],
+    stack: ["Python"],
     summary:
-      "Polars and DuckDB pipeline computing PSI, Kolmogorov–Smirnov tests, and Expected Calibration Error across daily inference batches.",
+      "Competition entry for a Gen 4 Pokémon challenge: a rule-based battle policy with exact damage maths, tuned with a seeded benchmark harness.",
     problem:
-      "Tabular classifiers silently decay after schema changes or seasonal distribution shifts weeks before ground-truth labels arrive.",
-    architecture: `Parquet Inference Logs ──► Polars LazyFrame Engine
-                               ├──► PSI & KS Feature Tests
-                               ├──► ECE Calibration Bins
-                               └──► DuckDB History + Webhook Alerts`,
+      "Pick a six-Pokémon team under a 40-point budget and write a pure-Python policy that beats a scripted opponent across hidden variants.",
+    architecture: `Battle state ──► choose_move(state)   (import-free Python)
+                   ├──► Exact Gen 4 damage (level 50, STAB, type chart)
+                   ├──► Stat stages + accuracy-weighted scoring
+                   └──► Guarded switching rules
+
+Headless benchmark harness ──► official engine × seeds × roster variants
+                                   └──► Manifest: 38 team candidates,
+                                        11 policy versions`,
     highlights: [
-      "Processes 12M prediction rows in 3.1 seconds on a single 6-core Linux VM.",
-      "Zero Spark overhead: runs as a scheduled systemd timer writing compact DuckDB snapshots."
+      "Wrote a rule-based battle policy with exact damage maths, winning 87.7% of 27,000 simulated battles.",
+      "Built a seeded benchmark harness and only kept changes that held up on held-out seeds.",
+      "Checked crit-odds sensitivity and a boss-mode replay, and logged rejected alternatives."
     ],
     metrics: [
-      { label: "Throughput", value: "3.8M rows/s" },
-      { label: "Tests Computed", value: "48 / batch" },
-      { label: "Run Time (12M)", value: "3.1 s" },
-      { label: "False Alert Rate", value: "<2%" }
+      { label: "Win Rate", value: "87.7%" },
+      { label: "Simulated Battles", value: "27,000" },
+      { label: "Policy Versions", value: "11" }
     ],
-    repoUrl: "https://github.com/alex-ml-sys/drift-watch",
+    repoUrl: "https://github.com/Better-Than-You/pcsd-victim-cg",
     demoCommand: "inspect bulbasaur",
-    relatedSkillIds: ["bulbasaur", "eevee", "snorlax"],
-    featured: true
+    relatedSkillIds: ["bulbasaur", "eevee"],
+    featured: false
   },
   {
-    id: "transit-cast",
+    id: "recovr",
     dexCode: "#005",
-    title: "TransitCast — Spatio-Temporal Urban Ridership Forecasting",
-    domain: "data",
-    pokemonType: "Grass",
-    year: "2025",
-    stack: ["Python", "PyTorch", "SQL"],
+    title: "Recovr — LLM Case Allocation for Debt Collection",
+    domain: "tools",
+    pokemonType: "Steel",
+    year: "2026",
+    stack: ["Python", "Flask", "React", "TypeScript", "SQL", "n8n"],
     summary:
-      "Graph-attention + gradient-boosted ensemble predicting 15-minute bus and rail crowding using open GTFS feeds and weather covariates.",
+      "Full-stack platform that assigns overdue cases to collection agencies with a local LLM, built with a React front end and a Flask back end.",
     problem:
-      "Purely local time-series models miss cascading upstream station delays during rainstorms and stadium events.",
-    architecture: `GTFS-RT + NOAA Weather ──► PostgreSQL / TimescaleDB
-                                  │
-                                  ▼  Spatio-Temporal Feature Graph
-                                  ├──► LightGBM Baseline
-                                  └──► Temporal GNN Residual Head`,
+      "Overdue accounts were allocated to Debt Collection Agencies by hand in spreadsheets. Recovr automates the assignment and keeps an audit trail.",
+    architecture: `React 19 + TypeScript UI (role-based pages)
+   │  REST
+   ▼
+Flask + SQLAlchemy API ◄── CSV case upload
+   ▲          ▲
+   │          └── customer emails ──► case timeline events
+   │
+n8n workflow ──► LM Studio (local LLM)
+                 capacity · performance · region · specialisation
+                 └──► assignment + reasoning back to the API`,
     highlights: [
-      "Reduced peak-hour MAE by 21.4% compared to seasonal ARIMA and standalone LightGBM.",
-      "Includes reproducible rolling-origin cross-validation across 14 months of transit logs."
+      "Built a React/TypeScript and Flask/SQLAlchemy platform with role-based views, CSV import and audit logs.",
+      "Assigned cases to agencies with a local LLM (LM Studio via n8n) based on capacity, region and performance.",
+      "Incoming emails update case timelines automatically.",
+      "Wrote the allocation prompt and most of the code in a two-person team."
     ],
     metrics: [
-      { label: "Peak MAE Drop", value: "-21.4%" },
-      { label: "Stations Modeled", value: "312" },
-      { label: "Forecast Horizon", value: "15–120m" },
-      { label: "Dataset Size", value: "68M rows" }
+      { label: "Commits Authored", value: "82%" },
+      { label: "Team Size", value: "2" }
     ],
-    repoUrl: "https://github.com/alex-ml-sys/transit-cast",
-    demoCommand: "inspect eevee",
-    relatedSkillIds: ["eevee", "bulbasaur", "porygon"],
-    featured: true
+    repoUrl: "https://github.com/Better-Than-You/Recovr",
+    demoCommand: "inspect magnezone",
+    relatedSkillIds: ["pikachu", "snorlax", "magnezone", "gengar"],
+    featured: false
   },
   {
-    id: "log-sieve",
+    id: "trekbase",
     dexCode: "#006",
-    title: "LogSieve — Unsupervised journald Anomaly Detector",
-    domain: "data",
-    pokemonType: "Grass",
-    year: "2025",
-    stack: ["Python", "Linux", "Bash"],
-    summary:
-      "Streaming Drain3 log template miner paired with Isolation Forests to surface novel Linux kernel and SSH daemon anomalies.",
-    problem:
-      "Homelab and student cluster servers emit tens of thousands of routine systemd lines daily, hiding early disk or auth failures.",
-    architecture: `journalctl -f -o json ──► Drain3 Template Parser
-                                  │
-                                  ▼  Sliding 5-Min Window Vectors
-                                  └──► Isolation Forest Scorer ──► TUI Alert`,
-    highlights: [
-      "Separates known cron/systemd chatter from rare kernel OOM and smartd warnings.",
-      "Trained strictly unsupervised on 7 days of normal server operation."
-    ],
-    metrics: [
-      { label: "Events / Sec", value: "14,000" },
-      { label: "Recall (Injected)", value: "96.2%" },
-      { label: "Memory Cap", value: "92 MB" },
-      { label: "Config Lines", value: "38" }
-    ],
-    repoUrl: "https://github.com/alex-ml-sys/log-sieve",
-    demoCommand: "inspect rotom",
-    relatedSkillIds: ["eevee", "rotom", "gengar"],
-    featured: false
-  },
-  {
-    id: "nix-dot-lab",
-    dexCode: "#007",
-    title: "NixDotLab — Declarative Linux ML Workstation & Homelab",
-    domain: "linux",
-    pokemonType: "Electric",
-    year: "2026",
-    stack: ["Linux", "Bash"],
-    summary:
-      "Reproducible Arch & Nix flake configuration provisioning CUDA drivers, Hyprland, Neovim, Podman, and WireGuard across 3 machines.",
-    problem:
-      "Rebuilding an ML workstation after a kernel/CUDA mismatch used to cost an entire weekend of manual package troubleshooting.",
-    architecture: `Git Flake Repo ──► Host Profiles (laptop / gpu-rig / proxmox-vm)
-                         ├──► CUDA + PyTorch devShells
-                         ├──► Hardened systemd units
-                         └──► Encrypted WireGuard mesh`,
-    highlights: [
-      "Rebuilds a fresh workstation from ISO to GPU-ready training environment in 14 minutes.",
-      "Pins per-project Python, Rust, and CUDA toolchains cleanly via Nix devShells."
-    ],
-    metrics: [
-      { label: "Provision Time", value: "14 min" },
-      { label: "Managed Hosts", value: "3" },
-      { label: "Rollback Time", value: "18 s" },
-      { label: "Declarative Units", value: "42" }
-    ],
-    repoUrl: "https://github.com/alex-ml-sys/nix-dot-lab",
-    demoCommand: "neofetch",
-    relatedSkillIds: ["magnezone", "rotom", "magnemite"],
-    featured: true
-  },
-  {
-    id: "netguard-nft",
-    dexCode: "#008",
-    title: "NetGuard-NFT — Declarative Linux nftables Firewall CLI",
-    domain: "linux",
-    pokemonType: "Electric",
-    year: "2026",
-    stack: ["Linux", "Rust", "Bash"],
-    summary:
-      "Safe atomic nftables ruleset compiler with automatic dead-man's-switch SSH rollback and live packet-drop inspection.",
-    problem:
-      "A single typo in remote server firewall rules can lock out SSH access to lab machines hosted off-campus.",
-    architecture: `TOML Zone Policy ──► Rust Validator & Diff Engine
-                           │
-                           ▼  nft -c (dry-run) ──► Atomic Swap
-                           └──► 60s Confirm Timer (auto-revert on timeout)`,
-    highlights: [
-      "Validates syntax via `nft -c` and verifies active SSH port reachability before committing.",
-      "Auto-reverts to the previous snapshot if operator confirmation isn't received within 60s."
-    ],
-    metrics: [
-      { label: "Atomic Swap", value: "4 ms" },
-      { label: "Rollback Safety", value: "60 s" },
-      { label: "Binary Size", value: "2.1 MB" },
-      { label: "Lockouts", value: "0" }
-    ],
-    repoUrl: "https://github.com/alex-ml-sys/netguard-nft",
-    demoCommand: "inspect magnemite",
-    relatedSkillIds: ["magnemite", "gengar", "scizor"],
-    featured: true
-  },
-  {
-    id: "systemd-cage",
-    dexCode: "#009",
-    title: "Systemd-Cage — Rootless Sandbox Auditor for ML Services",
-    domain: "linux",
-    pokemonType: "Electric",
-    year: "2025",
-    stack: ["Linux", "Bash", "Python"],
-    summary:
-      "Automated hardening generator producing least-privilege systemd unit directives (`ProtectSystem`, seccomp, cgroup caps) for FastAPI & worker daemons.",
-    problem:
-      "Self-hosted model inference endpoints frequently run with overly broad filesystem and network capabilities.",
-    architecture: `Target Binary / Python Service ──► strace + Capability Profiler
-                                         │
-                                         ▼  Policy Synthesizer
-                                         └──► Hardened .service + Score Diff`,
-    highlights: [
-      "Lowers `systemd-analyze security` exposure scores from 9.2 (UNSAFE) to under 1.8 (OK).",
-      "Enforces strict memory-max and CPUQuota cgroup v2 ceilings for runaway training jobs."
-    ],
-    metrics: [
-      { label: "Avg Exposure Score", value: "1.6 / 10" },
-      { label: "Hardened Daemons", value: "11" },
-      { label: "Cgroup Overhead", value: "0.2%" },
-      { label: "Runtime Deps", value: "0" }
-    ],
-    repoUrl: "https://github.com/alex-ml-sys/systemd-cage",
-    demoCommand: "inspect gengar",
-    relatedSkillIds: ["gengar", "rotom", "magnezone"],
-    featured: false
-  },
-  {
-    id: "syspulse-tui",
-    dexCode: "#010",
-    title: "SysPulse-TUI — Rust Linux Thermal, GPU & Process Monitor",
+    title: "TrekBase — Full-Stack Trek Booking App",
     domain: "tools",
     pokemonType: "Steel",
     year: "2026",
-    stack: ["Rust", "Linux"],
+    stack: ["Python", "Flask", "Vue", "SQL", "Redis", "Celery"],
     summary:
-      "Zero-flicker Ratatui terminal monitor unifying `/proc`, NVML GPU thermals, cgroup memory pressure, and systemd service health.",
+      "Booking and management app for a trekking business with separate admin, staff and user roles, a Flask API and a Vue 3 front end.",
     problem:
-      "Monitoring long PyTorch training runs required juggling `htop`, `nvidia-smi`, and `journalctl` across three terminal splits.",
-    architecture: `/proc + /sys/class/hwmon + NVML ──► Async Rust Collectors (250ms)
-                                          │
-                                          ▼  Lock-free Ring Buffers
-                                          └──► Ratatui Neo-Brutalist TUI`,
+      "A trekking business needs one place to manage treks, bookings, staff and users, with each role seeing only its own tools.",
+    architecture: `Vue 3 + Vite SPA ──► axios wrapper
+   │  JWT
+   ▼
+Flask + SQLAlchemy REST API (admin / staff / user routes)
+   ├──► Redis (cached trek listings)
+   └──► Celery beat ──► SMTP emails
+        (daily reminders, monthly admin report)`,
     highlights: [
-      "Uses under 0.6% CPU and 9 MB resident memory at 4 Hz refresh.",
-      "Supports Vim navigation (`j`/`k`), live process filtering, and one-key CSV telemetry export."
+      "Built a booking app with 3 roles (admin, staff, user) using Flask, Vue 3 and JWT login.",
+      "Used Redis to cache trek listings and Celery beat for daily reminder emails and monthly admin reports."
     ],
     metrics: [
-      { label: "CPU Usage", value: "0.5%" },
-      { label: "Memory Usage", value: "8.8 MB" },
-      { label: "Refresh Rate", value: "4 Hz" },
-      { label: "Startup Time", value: "11 ms" }
+      { label: "User Roles", value: "3" },
+      { label: "Reminder Emails", value: "Daily 07:00" },
+      { label: "Admin Report", value: "Monthly 08:00" }
     ],
-    repoUrl: "https://github.com/alex-ml-sys/syspulse-tui",
-    demoCommand: "inspect scizor",
-    relatedSkillIds: ["scizor", "rotom", "metagross"],
-    featured: true
-  },
-  {
-    id: "dotsync-sh",
-    dexCode: "#011",
-    title: "DotSync — Zero-Dependency POSIX Dotfile Orchestrator",
-    domain: "tools",
-    pokemonType: "Steel",
-    year: "2025",
-    stack: ["Bash", "Linux"],
-    summary:
-      "Single-file POSIX shell symlink manager with SHA-256 drift checks, conflict backups, and host-profile templating.",
-    problem:
-      "Bootstrapping fresh cloud GPU instances or lab containers shouldn't require installing Python or Perl just to link `.vimrc` and `.tmux.conf`.",
-    architecture: `manifest.tsv ──► POSIX sh Parser
-                      ├──► SHA-256 Diff & Backup (.bak)
-                      ├──► Host Variable Substitution
-                      └──► Atomic Symlink Verification`,
-    highlights: [
-      "Verified with ShellCheck strict mode across Dash, Bash, Zsh, and Alpine BusyBox.",
-      "Zero external runtime dependencies beyond standard POSIX coreutils."
-    ],
-    metrics: [
-      { label: "Script Size", value: "290 LOC" },
-      { label: "Dependencies", value: "0" },
-      { label: "Supported Shells", value: "4" },
-      { label: "Deploy Time", value: "0.3 s" }
-    ],
-    repoUrl: "https://github.com/alex-ml-sys/dotsync",
-    demoCommand: "cat dotfiles.conf",
-    relatedSkillIds: ["rotom", "pikachu", "magnezone"],
-    featured: true
-  },
-  {
-    id: "pokeshell-cli",
-    dexCode: "#012",
-    title: "PokeShell — Gamified Linux Build Watcher & Sprite Companion",
-    domain: "tools",
-    pokemonType: "Steel",
-    year: "2026",
-    stack: ["Rust", "Python", "Linux"],
-    summary:
-      "Terminal wrapper for long-running ML training jobs and `cargo`/`pytest` suites that renders pixel Pokémon reactions on exit codes.",
-    problem:
-      "Watching silent 40-minute epoch loops in terminal multiplexers is monotonous—and easy to forget when a job finishes or OOMs.",
-    architecture: `Command Wrapper (pokeshell -- python train.py)
-   ├──► Parses stderr/stdout loss & progress
-   ├──► Sends desktop D-Bus notification on completion
-   └──► Awards terminal Pokédex XP on green test runs`,
-    highlights: [
-      "Inspired the interactive Linux + Pokémon CLI embedded directly inside this portfolio.",
-      "Works over SSH and inside Tmux sessions with pure ANSI block-pixel rendering."
-    ],
-    metrics: [
-      { label: "Pixel Sprites", value: "16" },
-      { label: "Wrapper Overhead", value: "<2 ms" },
-      { label: "ANSI Modes", value: "Truecolor" },
-      { label: "Fun Factor", value: "100%" }
-    ],
-    repoUrl: "https://github.com/alex-ml-sys/pokeshell",
-    demoCommand: "scan",
-    relatedSkillIds: ["porygon", "pikachu", "scizor"],
+    repoUrl: "https://github.com/Better-Than-You/trekbase",
+    demoCommand: "inspect snorlax",
+    relatedSkillIds: ["pikachu", "snorlax", "gengar"],
     featured: false
   }
 ];
