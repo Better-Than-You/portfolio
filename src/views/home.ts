@@ -115,7 +115,7 @@ export function renderHome(main: HTMLElement): void {
     <section class="sec" id="domains" data-surface="ink" data-section="domains">
       <div class="grid">
         <p class="col-1-3 t-micro">(Core Domains)</p>
-        <h2 class="col-5-12 t-h2 t-paper reveal-text">Four engineering tracks, mapped like Pokémon types.</h2>
+        <h2 class="col-5-12 t-h2 t-paper reveal-text">Four kinds of work, mapped like Pokémon types.</h2>
       </div>
       <div class="grid tracks-grid" id="tracks-grid"></div>
     </section>
@@ -123,7 +123,7 @@ export function renderHome(main: HTMLElement): void {
     <section class="sec" id="projects-preview" data-surface="paper" data-section="projects">
       <div class="grid">
         <p class="col-1-3 t-micro">(Selected Projects)</p>
-        <h2 class="col-5-12 t-h2 reveal-text">AI models, data pipelines, and Linux tools built from scratch.</h2>
+        <h2 class="col-5-12 t-h2 reveal-text">Offline AI, retrieval systems, and full-stack apps, built end to end.</h2>
       </div>
       <div class="grid featured-cols" id="featured-cols"></div>
       <div class="grid" style="margin-top:40px;">

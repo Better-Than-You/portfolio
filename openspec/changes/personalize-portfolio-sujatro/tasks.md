@@ -23,7 +23,7 @@ Every checkbox is one commit on `main`, made by a subagent ([H] Haiku for mechan
 - [x] 3.2 [S] Replace `PROJECTS` with the six projects, wording and numbers from `resumes/latex/blocks.tex` only (no MAP@3, no RAG latency), real repo and demo URLs; verify every metric against blocks.tex — `feat(projects): add Sujatro's six projects`
 - [x] 3.3 [S] Detail view: handle 2–4 metric tiles and an optional live-demo link; verify on Battle Policy and Live News RAG — `feat(projects): flexible metrics and demo links`
 - [x] 3.4 [S] Derive stack filter options from project data; verify every option matches ≥1 project and "C++" returns only Dex — `feat(projects): stack filter from data`
-- [ ] 3.5 [S] Update home "projects preview" and "domains" headings — `feat(home): project section headings`
+- [x] 3.5 [S] Update home "projects preview" and "domains" headings — `feat(home): project section headings`
 
 ## 4. Skill Dex (skill-dex)
 
