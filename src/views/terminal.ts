@@ -154,9 +154,9 @@ export function renderTerminalView(main: HTMLElement): void {
           "  scan [name]             Scan the tall grass for a wild skill Pokémon",
           "  catch [ball]            Throw pokeball, greatball, ultraball, or masterball",
           "  pokedex                 Show full 12-entry Skill Dex & caught status",
-          "  inspect <name|#num>     Display pixel sprite, base stats & type matchups",
+          "  inspect &lt;name|#num&gt;     Display pixel sprite, base stats & type matchups",
           "  party                   List your caught party Pokémon",
-          "  partner <name>          Swap your active roaming pixel partner",
+          "  partner &lt;name&gt;          Swap your active roaming pixel partner",
           "  eggs                    Show clues & progress for hidden grid sprites",
           "  clear                   Clear terminal buffer"
         ].join("\n")
@@ -300,14 +300,14 @@ export function renderTerminalView(main: HTMLElement): void {
       }).join("\n");
       appendBlock(
         trimmed,
-        `SKILL POKÉDEX (${store.persisted.caughtIds.length}/${SKILL_DEX.length} caught)\n${rows}\n\nTip: Run 'inspect <name>' or 'scan' to encounter wild entries.`
+        `SKILL POKÉDEX (${store.persisted.caughtIds.length}/${SKILL_DEX.length} caught)\n${rows}\n\nTip: Run 'inspect &lt;name&gt;' or 'scan' to encounter wild entries.`
       );
       return;
     }
 
     if (cmd === "inspect") {
       if (!arg) {
-        appendBlock(trimmed, `Usage: inspect <pokemon name or dex number>  (e.g. 'inspect porygon' or 'inspect 479')`);
+        appendBlock(trimmed, `Usage: inspect &lt;pokemon name or dex number&gt;  (e.g. 'inspect porygon' or 'inspect 479')`);
         return;
       }
       const sk = findSkillByQuery(arg);
@@ -339,13 +339,13 @@ export function renderTerminalView(main: HTMLElement): void {
           return `  ${esc(s.dexNumber)} ${esc(s.pokemonName.padEnd(10, " "))} (${esc(s.skillName)})${active}`;
         })
         .join("\n");
-      appendBlock(trimmed, `CAUGHT PARTY (${party.length}/${SKILL_DEX.length}):\n${list}\n\nRun 'partner <name>' to switch your roaming pixel companion.`);
+      appendBlock(trimmed, `CAUGHT PARTY (${party.length}/${SKILL_DEX.length}):\n${list}\n\nRun 'partner &lt;name&gt;' to switch your roaming pixel companion.`);
       return;
     }
 
     if (cmd === "partner") {
       if (!arg) {
-        appendBlock(trimmed, `Usage: partner <caught pokemon name>  (run 'party' to see unlocked options)`);
+        appendBlock(trimmed, `Usage: partner &lt;caught pokemon name&gt;  (run 'party' to see unlocked options)`);
         return;
       }
       const sk = findSkillByQuery(arg);
