@@ -12,7 +12,7 @@ Every checkbox is one commit on `main`, made by a subagent ([H] Haiku for mechan
 
 ## 2. Identity (portfolio-identity)
 
-- [ ] 2.1 [S] Rewrite `PROFILE_CONFIG` (name, SUJATRO hero cycle with mobile splits, handle `better-than-you`, host, headline, IIT Madras BS 2024–present, Baruipur, West Bengal / remote, email, GitHub, LinkedIn, Kaggle, about copy incl. TA role, CachyOS/Hyprland/fish specs, coursework); add `kaggle`, drop `sshFingerprint` and fix its uses so lint passes — `feat(profile): Sujatro identity config`
+- [x] 2.1 [S] Rewrite `PROFILE_CONFIG` (name, SUJATRO hero cycle with mobile splits, handle `better-than-you`, host, headline, IIT Madras BS 2024–present, Baruipur, West Bengal / remote, email, GitHub, LinkedIn, Kaggle, about copy incl. TA role, CachyOS/Hyprland/fish specs, coursework); add `kaggle`, drop `sshFingerprint` and fix its uses so lint passes — `feat(profile): Sujatro identity config`
 - [ ] 2.2 [S] Update `index.html` title, description, OG tags, logo aria-label and `metadata.json`; verify built `dist/index.html` names Sujatro — `feat(profile): page metadata`
 - [ ] 2.3 [S] Rewrite hard-coded copy in `home.ts` (about, numbers, CTA) and the footer for Sujatro — `feat(home): personal home copy`
 - [ ] 2.4 [S] Rewrite partner reactions in `src/components/partner.ts` — `feat(partner): reactions for Sujatro's sections`

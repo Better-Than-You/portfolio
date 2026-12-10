@@ -43,10 +43,10 @@ export function renderContactView(main: HTMLElement): void {
             </div>
             <div class="copy-row">
               <div>
-                <div class="t-micro">SSH Public Key Fingerprint</div>
-                <div class="t-micro t-mono fw-600" style="word-break:break-all;">${esc(PROFILE_CONFIG.sshFingerprint)}</div>
+                <div class="t-micro">Kaggle</div>
+                <div class="t-small t-mono fw-600">${esc(PROFILE_CONFIG.kaggle)}</div>
               </div>
-              <button type="button" class="btn-secondary btn-sm t-micro" data-copy="${esc(PROFILE_CONFIG.sshFingerprint)}">Copy</button>
+              <button type="button" class="btn-secondary btn-sm t-micro" data-copy="https://${esc(PROFILE_CONFIG.kaggle)}">Copy</button>
             </div>
           </div>
 

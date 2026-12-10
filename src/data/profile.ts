@@ -18,7 +18,7 @@ export interface ProfileConfig {
   email: string;
   github: string;
   linkedin: string;
-  sshFingerprint: string;
+  kaggle: string;
   heroCycle: Array<{ desktop: string; mobile: string[]; caption: string }>;
   heroSplit: Array<{ left: string; right: string }>;
   heroFinal: string;
@@ -30,67 +30,66 @@ export interface ProfileConfig {
 }
 
 export const PROFILE_CONFIG: ProfileConfig = {
-  displayName: "Alex Rivera",
-  heroWordmark: "ALEX/ML",
-  handle: "alex-ml",
-  shellHost: "arch-lab",
-  roleHeadline: "AI Engineering, Data Science & Linux Systems",
-  targetRoles: ["AI Engineer", "Data Scientist", "ML Systems / Linux Tooling"],
-  university: "State University of Technology",
-  degree: "B.S. Data Science & Computer Systems",
-  graduationYear: "Class of 2027",
-  location: "Open to Remote & Relocation",
-  availability: "Available for AI / Data Internships & New Grad Roles",
-  email: "alex.rivera@example.dev",
-  github: "github.com/alex-ml-sys",
-  linkedin: "linkedin.com/in/alex-rivera-ml",
-  sshFingerprint: "SHA256:9xK4mN2pQ8rT1vW7yZ3bC6dF0hJ5lP8s",
+  displayName: "Sujatro Chakraborty",
+  heroWordmark: "SUJATRO",
+  handle: "better-than-you",
+  shellHost: "cachyos",
+  roleHeadline: "AI/ML Engineering, Data Science & Linux Systems",
+  targetRoles: ["AI/ML Engineer Intern", "Data Science Intern", "Software Engineer Intern"],
+  university: "IIT Madras",
+  degree: "BS in Data Science and Applications",
+  graduationYear: "2024 – present",
+  location: "Baruipur, West Bengal, India · Open to remote",
+  availability: "Open to AI/ML, data and software internships",
+  email: "sujatrochakraborty99@gmail.com",
+  github: "github.com/Better-Than-You",
+  linkedin: "linkedin.com/in/sujatro-chakraborty-b389b8337",
+  kaggle: "kaggle.com/sujatrochakraborty",
   heroCycle: [
     {
-      desktop: "ALEX/ML",
-      mobile: ["ALEX/", "ML"],
-      caption: "(Press the pixel grid to cycle display states · Custom student profile ready to edit)"
+      desktop: "SUJATRO",
+      mobile: ["SUJA", "TRO"],
+      caption: "(Press the pixel grid to cycle display states · Data Science student at IIT Madras)"
     },
     {
-      desktop: "DATA+AI",
-      mobile: ["DATA", "+AI"],
-      caption: "(Machine learning pipelines, model evaluation, and applied statistical systems)"
+      desktop: "LLM/RAG",
+      mobile: ["LLM/", "RAG"],
+      caption: "(Offline speech and language models, cited-answer retrieval, fine-tuned transformers)"
     },
     {
       desktop: "LINUX",
       mobile: ["LIN", "UX"],
-      caption: "(Arch & Debian systems, systemd automation, networking, and Rust/Bash CLI tools)"
+      caption: "(CachyOS, Hyprland, fish, and a Teaching Assistant seat for System Commands)"
     },
     {
       desktop: "PORYGON",
       mobile: ["PORY", "GON"],
-      caption: "(Full cycle complete — open the CLI terminal or click the Poster Wall to catch more)"
+      caption: "(Full cycle complete — open the CLI terminal or the Skill Dex to catch more)"
     }
   ],
   heroSplit: [
-    { left: "Training compact models", right: "that actually ship." },
-    { left: "Building Linux CLI tools", right: "that stay fast under load." },
-    { left: "Turning messy telemetry", right: "into reproducible pipelines." }
+    { left: "Running voice and LLMs", right: "fully offline on Linux." },
+    { left: "Answering questions from news", right: "with sources you can check." },
+    { left: "Fine-tuning transformers", right: "and testing them honestly." }
   ],
-  heroFinal: "Student portfolio · Open source builds · Interactive Pokédex.",
-  aboutLead: "Data science student bridging applied AI engineering with low-level Linux system management.",
+  heroFinal: "Offline voice assistant · Cited-answer RAG · Fine-tuned transformers · Linux tools.",
+  aboutLead: "Data Science student at IIT Madras who builds AI that runs offline and tools that run on Linux.",
   aboutP1:
-    "I build reproducible machine learning workflows, statistical forecasting pipelines, and zero-bloat Linux utilities. Most of my time goes into evaluating models on real hardware constraints, automating Debian and Arch environments with declarative configs, and writing fast terminal tooling in Python, Rust, and POSIX shell.",
+    "I build models end to end, from fine-tuning transformers in PyTorch to running speech and language models offline in C++. My main project is Dex, a Linux voice assistant that does speech-to-text and a small LLM on the device. I also build RAG that answers news questions with citations, and I write my own Arch and Hyprland tools, like a screenshot-to-text tool and a cache-based file search.",
   aboutP2:
-    "Outside coursework and homelab maintenance, I treat my engineering stack like a competitive Pokédex—every library, daemon, and CLI tool earns its slot through clear type strengths, measurable throughput, and clean failure modes. Try the interactive Linux shell or inspect the Skill Dex below.",
+    "I am a Teaching Assistant for System Commands (SE2001) in the IIT Madras BS programme, where I help 10+ students with Linux, VMs, shell and regex. I like Pokémon, so the skills below are a Skill Dex. Try the terminal or open an entry. I am looking for AI/ML, data and software internships.",
   linuxSpecs: [
-    { label: "Workstation OS", value: "Arch Linux · Kernel 6.12 LTS" },
-    { label: "Window & Shell", value: "Hyprland · Zsh + Tmux + Neovim" },
-    { label: "Compute & Lab", value: "CUDA 12.6 · Proxmox 3-node homelab" },
-    { label: "Core Stack", value: "PyTorch · Polars · Rust · Nix · Docker" }
+    { label: "Workstation OS", value: "CachyOS (Arch-based)" },
+    { label: "Window & Shell", value: "Hyprland (Wayland) · fish" },
+    { label: "On-device AI", value: "llama.cpp · ONNX · sherpa-onnx · GGUF" },
+    { label: "Core Stack", value: "Python · PyTorch · C++20 · Qt6 · Docker" }
   ],
   coursework: [
-    "Statistical Learning & Inference",
-    "Deep Learning Systems & Optimization",
-    "Operating Systems & Kernel Internals",
-    "Distributed Data Engineering",
-    "Computer Networks & Linux Security",
-    "Probabilistic Graphical Models"
+    "Deep Learning & GenAI",
+    "Tools in Data Science",
+    "Modern Application Development",
+    "System Commands",
+    "Database Management Systems"
   ]
 };
 
