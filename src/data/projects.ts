@@ -247,4 +247,9 @@ Flask + SQLAlchemy REST API (admin / staff / user routes)
   }
 ];
 
-export const ALL_STACK_FILTERS = ["Python", "PyTorch", "Linux", "Rust", "Bash", "SQL"];
+/** Unique stack tags across all projects, most used first, then alphabetical. */
+export const ALL_STACK_FILTERS: string[] = (() => {
+  const counts = new Map<string, number>();
+  PROJECTS.forEach((p) => p.stack.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
+  return [...counts.keys()].sort((a, b) => (counts.get(b) || 0) - (counts.get(a) || 0) || a.localeCompare(b));
+})();
