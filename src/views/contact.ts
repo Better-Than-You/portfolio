@@ -100,13 +100,13 @@ export function renderContactView(main: HTMLElement): void {
             <form id="contact-form" style="margin-top:24px;" novalidate>
               <div class="form-field">
                 <label for="c-name" class="t-micro fw-600">Your Name</label>
-                <input id="c-name" name="name" type="text" class="field-input" placeholder="Ada Lovelace" required>
+                <input id="c-name" aria-describedby="err-name" name="name" type="text" class="field-input" placeholder="Ada Lovelace" required>
                 <span class="field-error" id="err-name" aria-live="polite"></span>
               </div>
 
               <div class="form-field">
                 <label for="c-email" class="t-micro fw-600">Work or Academic Email</label>
-                <input id="c-email" name="email" type="email" class="field-input" placeholder="ada@lab.org" required>
+                <input id="c-email" aria-describedby="err-email" name="email" type="email" class="field-input" placeholder="ada@lab.org" required>
                 <span class="field-error" id="err-email" aria-live="polite"></span>
               </div>
 
@@ -122,7 +122,7 @@ export function renderContactView(main: HTMLElement): void {
 
               <div class="form-field">
                 <label for="c-msg" class="t-micro fw-600">Message</label>
-                <textarea id="c-msg" name="message" class="field-textarea" placeholder="Share role details, project context, or preferred meeting times..." required></textarea>
+                <textarea id="c-msg" aria-describedby="err-msg" name="message" class="field-textarea" placeholder="Share role details, project context, or preferred meeting times..." required></textarea>
                 <span class="field-error" id="err-msg" aria-live="polite"></span>
               </div>
 
@@ -176,6 +176,7 @@ export function renderContactView(main: HTMLElement): void {
     errMsg.textContent = "";
 
     let ok = true;
+    [nameEl, emailEl, msgEl].forEach((el) => el.removeAttribute("aria-invalid"));
     if (nameEl.value.trim().length < 2) {
       errName.textContent = "Please enter your name.";
       ok = false;
@@ -188,7 +189,13 @@ export function renderContactView(main: HTMLElement): void {
       errMsg.textContent = "Please include a short message (at least 10 characters).";
       ok = false;
     }
-    if (!ok) return;
+    if (!ok) {
+      if (errName.textContent) nameEl.setAttribute("aria-invalid", "true");
+      if (errEmail.textContent) emailEl.setAttribute("aria-invalid", "true");
+      if (errMsg.textContent) msgEl.setAttribute("aria-invalid", "true");
+      (document.querySelector("#contact-form [aria-invalid]") as HTMLElement | null)?.focus();
+      return;
+    }
 
     const href = buildMailto(
       PROFILE_CONFIG.email,

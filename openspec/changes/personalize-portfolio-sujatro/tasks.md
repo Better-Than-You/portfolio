@@ -39,6 +39,7 @@ Every checkbox is one commit on `main`, made by a subagent ([H] Haiku for mechan
 
 - [x] 6.1 [S] Replace the SSH row with a Kaggle row; verify copy buttons — `feat(contact): Kaggle link replaces SSH key`
 - [x] 6.2 [S] Form submit opens an encoded `mailto:` with an honest confirmation and copyable address; validation still blocks a missing email; verify with `& ? #` and line breaks — `feat(contact): mailto form`
+- [x] 6.3 [S] Verify validation blocks a missing or invalid email with an inline accessible error and no mailto; add `aria-describedby`/`aria-invalid` — `test(contact): verify validation blocks missing email`
 
 ## 7. Docs and integration check
 
