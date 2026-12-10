@@ -1,6 +1,6 @@
 {
-  "name": "ALEX/ML — AI, Data Science & Linux Portfolio",
-  "description": "Swiss neo-brutalist student portfolio for AI engineering, data science, and Linux systems featuring filterable projects, a Pokedex-style skills index, an interactive Linux and Pokemon CLI terminal, a reactive pixel partner Pokemon, and hidden grid Easter eggs.",
+  "name": "SUJATRO — AI/ML, Data Science & Linux Portfolio",
+  "description": "Portfolio of Sujatro Chakraborty, a Data Science student at IIT Madras building offline AI, RAG and Linux tools. Filterable projects, a Pokédex-style skills index, an interactive Linux terminal and a pixel partner Pokémon.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }
