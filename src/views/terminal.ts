@@ -21,6 +21,7 @@ const ALL_COMMANDS = [
   "cat",
   "whoami",
   "uname",
+  "contact",
   "clear"
 ];
 
@@ -62,6 +63,7 @@ export function renderTerminalView(main: HTMLElement): void {
               <button type="button" class="term-quick-btn" data-run="projects">projects</button>
               <button type="button" class="term-quick-btn" data-run="skills">skills</button>
               <button type="button" class="term-quick-btn" data-run="eggs">eggs</button>
+              <button type="button" class="term-quick-btn" data-run="contact">contact</button>
               <button type="button" class="term-quick-btn" data-run="help">help</button>
               <button type="button" class="term-quick-btn" data-run="clear">clear</button>
             </div>
@@ -146,6 +148,7 @@ export function renderTerminalView(main: HTMLElement): void {
           "  projects [domain]       List builds (optional: ml, data, linux, tools)",
           "  skills                  Print the self-rated Skill Dex base-stat table",
           "  whoami | uname -a       Who I am, and the machine this shell pretends to run on",
+          "  contact                 Email, GitHub, LinkedIn and Kaggle",
           "",
           "POKÉMON CLI COMMANDS",
           "  scan [name]             Scan the tall grass for a wild skill Pokémon",
@@ -170,6 +173,21 @@ export function renderTerminalView(main: HTMLElement): void {
           `${esc(PROFILE_CONFIG.degree)} · ${esc(PROFILE_CONFIG.university)} · ${esc(PROFILE_CONFIG.graduationYear)}`,
           `Teaching Assistant, System Commands (SE2001), IIT Madras BS programme`,
           `Status: ${esc(PROFILE_CONFIG.availability)}`
+        ].join("\n")
+      );
+      return;
+    }
+
+    if (cmd === "contact") {
+      const link = (u: string) => `<a href="https://${esc(u)}" target="_blank" rel="noopener noreferrer" style="color:var(--sodium);text-decoration:underline;">${esc(u)}</a>`;
+      appendBlock(
+        trimmed,
+        [
+          `Email:    <a href="mailto:${esc(PROFILE_CONFIG.email)}" style="color:var(--sodium);text-decoration:underline;">${esc(PROFILE_CONFIG.email)}</a>`,
+          `GitHub:   ${link(PROFILE_CONFIG.github)}`,
+          `LinkedIn: ${link(PROFILE_CONFIG.linkedin)}`,
+          `Kaggle:   ${link(PROFILE_CONFIG.kaggle)}`,
+          `Prefer a form? Open <a href="#/contact" style="color:var(--sodium);text-decoration:underline;">#/contact</a>.`
         ].join("\n")
       );
       return;
@@ -200,7 +218,7 @@ export function renderTerminalView(main: HTMLElement): void {
             `${esc(PROFILE_CONFIG.displayName)} — ${esc(PROFILE_CONFIG.roleHeadline)}`,
             `${esc(PROFILE_CONFIG.aboutLead)}`,
             `Main project: Dex, an offline Linux voice assistant. Also cited-answer news RAG and fine-tuned transformers.`,
-            `${esc(PROFILE_CONFIG.availability)}. Contact details are on the Contact page.`
+            `${esc(PROFILE_CONFIG.availability)}. Run 'contact' to reach me.`
           ].join("\n")
         );
       } else if (target === "dotfiles.conf") {
@@ -487,7 +505,7 @@ export function renderTerminalView(main: HTMLElement): void {
   updateStatus();
   appendBlock(
     null,
-    `Welcome to the ${esc(PROFILE_CONFIG.heroWordmark)} shell: a fish-flavoured Linux and Pokémon terminal.\nType <strong style="color:var(--sodium);">help</strong> for commands, <strong style="color:var(--sodium);">neofetch</strong> for my workstation, or <strong style="color:var(--sodium);">scan</strong> to catch wild Skill Dex entries.`
+    `Welcome to the ${esc(PROFILE_CONFIG.heroWordmark)} shell: a fish-flavoured Linux and Pokémon terminal.\nType <strong style="color:var(--sodium);">help</strong> for commands, <strong style="color:var(--sodium);">neofetch</strong> for my workstation, <strong style="color:var(--sodium);">contact</strong> to reach me, or <strong style="color:var(--sodium);">scan</strong> to catch wild Skill Dex entries.`
   );
 
   // Run pending command if navigated from a Project or Skill Dex card

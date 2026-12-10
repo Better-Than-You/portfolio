@@ -33,7 +33,7 @@ Every checkbox is one commit on `main`, made by a subagent ([H] Haiku for mechan
 ## 5. Terminal (cli-terminal)
 
 - [x] 5.1 [S] Prompt, banner, `whoami`, `uname`, `neofetch`, `cat README.md`, `help` from Sujatro's data — `feat(terminal): identity commands`
-- [ ] 5.2 [S] Add `contact` command with help and tab completion; no SSH fingerprint anywhere — `feat(terminal): add contact command`
+- [x] 5.2 [S] Add `contact` command with help and tab completion; no SSH fingerprint anywhere — `feat(terminal): add contact command`
 
 ## 6. Contact (contact-channel)
 
