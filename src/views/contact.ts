@@ -1,6 +1,12 @@
 import { PROFILE_CONFIG } from "../data/profile";
 import { esc } from "../engine/pixel";
 
+export function buildMailto(to: string, name: string, email: string, topic: string, message: string): string {
+  const subject = `Portfolio message from ${name}`;
+  const body = `${message}\r\n\r\n--\r\nName: ${name}\r\nReply email: ${email}\r\nTopic: ${topic}`;
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export function renderContactView(main: HTMLElement): void {
   document.title = `Contact & Profile — ${PROFILE_CONFIG.heroWordmark}`;
 
@@ -134,13 +140,13 @@ export function renderContactView(main: HTMLElement): void {
   `;
 
   // Copy buttons
-  main.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
+  function bindCopy(btn: HTMLButtonElement): void {
     btn.addEventListener("click", async () => {
       const val = btn.dataset.copy || "";
       try {
         await navigator.clipboard.writeText(val);
       } catch {
-        // Fallback when clipboard permission is blocked in sandboxed iframe.
+        // Clipboard permission can be blocked; the visible text can still be selected by hand.
       }
       const prev = btn.textContent;
       btn.textContent = "Copied";
@@ -148,7 +154,8 @@ export function renderContactView(main: HTMLElement): void {
         btn.textContent = prev;
       }, 1600);
     });
-  });
+  }
+  main.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(bindCopy);
 
   // Form validation & receipt
   const form = document.getElementById("contact-form") as HTMLFormElement | null;
@@ -183,16 +190,28 @@ export function renderContactView(main: HTMLElement): void {
     }
     if (!ok) return;
 
+    const href = buildMailto(
+      PROFILE_CONFIG.email,
+      nameEl.value.trim(),
+      emailEl.value.trim(),
+      topicEl.value,
+      msgEl.value.trim()
+    );
+
     if (receipt) {
       receipt.innerHTML = `
         <div class="contact-success" role="status">
-          <div class="t-small fw-600">Message prepared for ${esc(PROFILE_CONFIG.displayName)}</div>
-          <p class="t-micro" style="margin-top:6px;">
-            Thanks, ${esc(nameEl.value.trim())} — your inquiry regarding "${esc(topicEl.value)}" has been logged locally. In production, wire this form to your email endpoint or Formspree action.
-          </p>
+          <div class="t-small fw-600">Your mail app should open with a draft to ${esc(PROFILE_CONFIG.email)}.</div>
+          <p class="t-micro" style="margin-top:6px;">If nothing opened, copy the address:</p>
+          <div style="margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+            <span class="t-small t-mono fw-600">${esc(PROFILE_CONFIG.email)}</span>
+            <button type="button" class="btn-secondary btn-sm t-micro" data-copy="${esc(PROFILE_CONFIG.email)}">Copy</button>
+          </div>
         </div>
       `;
+      receipt.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(bindCopy);
     }
+    window.location.href = href;
     form.reset();
   });
 }
