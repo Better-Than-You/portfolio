@@ -325,7 +325,7 @@ function initDomainPanels(): void {
     const count = PROJECTS.filter((p) => p.domain === d.id).length;
     return `
       <div class="track-fig">
-        <button type="button" class="track-panel-btn" data-domain-btn="${esc(d.id)}" style="--track-band:${esc(d.band)}" aria-label="${esc(d.label)} domain (${count} projects). Open filtered projects.">
+        <button type="button" class="track-panel-btn" data-domain-btn="${esc(d.id)}" style="--track-band:${esc(d.band)}" aria-label="${esc(d.label)} domain (${count} ${count === 1 ? "project" : "projects"}). Open filtered projects.">
           <svg class="track-panel-svg" viewBox="0 0 80 72" shape-rendering="crispEdges" aria-hidden="true"></svg>
           <div class="track-card-body">
             <div>
