@@ -24,6 +24,9 @@ const ALL_COMMANDS = [
   "clear"
 ];
 
+const SHELL_USER = PROFILE_CONFIG.heroWordmark.toLowerCase();
+const PROMPT = `${SHELL_USER}@${PROFILE_CONFIG.shellHost}:~$`;
+
 export function renderTerminalView(main: HTMLElement): void {
   document.title = `CLI Terminal — ${PROFILE_CONFIG.heroWordmark}`;
 
@@ -36,9 +39,9 @@ export function renderTerminalView(main: HTMLElement): void {
       <div class="grid">
         <p class="col-1-3 t-micro">(Interactive Linux &amp; Pokémon CLI)</p>
         <div class="col-5-12">
-          <h1 class="t-h1 t-paper" tabindex="-1">${esc(PROFILE_CONFIG.handle)}@${esc(PROFILE_CONFIG.shellHost)}:~</h1>
+          <h1 class="t-h1 t-paper" tabindex="-1">${esc(SHELL_USER)}@${esc(PROFILE_CONFIG.shellHost)}:~</h1>
           <p class="t-body t-paper" style="margin-top:12px;opacity:0.88;">
-            Explore Linux workstation specs, inspect projects, or run <span class="t-mono t-sodium">scan</span> and <span class="t-mono t-sodium">catch</span> to unlock wild skill Pokémon for your Skill Dex and roaming pixel partner.
+            Look around my workstation, inspect projects, or run <span class="t-mono t-sodium">scan</span> and <span class="t-mono t-sodium">catch</span> to unlock wild skill Pokémon for your Skill Dex and roaming pixel partner.
           </p>
         </div>
       </div>
@@ -47,7 +50,7 @@ export function renderTerminalView(main: HTMLElement): void {
         <div class="col-full">
           <div class="terminal-shell">
             <div class="terminal-topbar">
-              <span class="t-micro t-mono fw-600">zsh · ${esc(PROFILE_CONFIG.handle)}@${esc(PROFILE_CONFIG.shellHost)} · Arch Linux 6.12 LTS</span>
+              <span class="t-micro t-mono fw-600">fish · ${esc(SHELL_USER)}@${esc(PROFILE_CONFIG.shellHost)} · CachyOS</span>
               <span class="t-micro t-mono fw-600" id="term-dex-status"></span>
             </div>
 
@@ -66,7 +69,7 @@ export function renderTerminalView(main: HTMLElement): void {
             <div class="terminal-output" id="term-output" role="log" aria-live="polite"></div>
 
             <form class="terminal-input-form" id="term-form" autocomplete="off">
-              <label for="term-input" class="terminal-prompt">${esc(PROFILE_CONFIG.handle)}@${esc(PROFILE_CONFIG.shellHost)}:~$</label>
+              <label for="term-input" class="terminal-prompt">${esc(PROMPT)}</label>
               <input
                 type="text"
                 id="term-input"
@@ -99,7 +102,7 @@ export function renderTerminalView(main: HTMLElement): void {
     if (!outputEl) return;
     const wrap = document.createElement("div");
     wrap.innerHTML = `
-      ${cmdLine !== null ? `<div class="term-entry-cmd">${esc(PROFILE_CONFIG.handle)}@${esc(PROFILE_CONFIG.shellHost)}:~$ ${esc(cmdLine)}</div>` : ""}
+      ${cmdLine !== null ? `<div class="term-entry-cmd">${esc(PROMPT)} ${esc(cmdLine)}</div>` : ""}
       <div class="term-entry-body">${htmlBody}</div>
     `;
     outputEl.appendChild(wrap);
@@ -139,13 +142,13 @@ export function renderTerminalView(main: HTMLElement): void {
           "LINUX & PORTFOLIO COMMANDS",
           "  neofetch                Show workstation specs & active pixel partner",
           "  ls                      List portfolio files in ~/workspace",
-          "  cat README.md           Read portfolio overview (or 'cat dotfiles.conf')",
+          "  cat README.md           Short intro (or 'cat dotfiles.conf')",
           "  projects [domain]       List builds (optional: ml, data, linux, tools)",
-          "  skills                  Print engineering stack base-stat table",
-          "  whoami | uname -a       Display candidate identity and kernel info",
+          "  skills                  Print the self-rated Skill Dex base-stat table",
+          "  whoami | uname -a       Who I am, and the machine this shell pretends to run on",
           "",
           "POKÉMON CLI COMMANDS",
-          "  scan [name]             Scan the kernel for a wild skill Pokémon",
+          "  scan [name]             Scan the tall grass for a wild skill Pokémon",
           "  catch [ball]            Throw pokeball, greatball, ultraball, or masterball",
           "  pokedex                 Show full 12-entry Skill Dex & caught status",
           "  inspect <name|#num>     Display pixel sprite, base stats & type matchups",
@@ -161,7 +164,13 @@ export function renderTerminalView(main: HTMLElement): void {
     if (cmd === "whoami") {
       appendBlock(
         trimmed,
-        `${esc(PROFILE_CONFIG.displayName)} (${esc(PROFILE_CONFIG.handle)})\n${esc(PROFILE_CONFIG.degree)} · ${esc(PROFILE_CONFIG.university)}\nTarget roles: ${esc(PROFILE_CONFIG.targetRoles.join(", "))}`
+        [
+          `${esc(PROFILE_CONFIG.displayName)} (${esc(PROFILE_CONFIG.handle)})`,
+          esc(PROFILE_CONFIG.roleHeadline),
+          `${esc(PROFILE_CONFIG.degree)} · ${esc(PROFILE_CONFIG.university)} · ${esc(PROFILE_CONFIG.graduationYear)}`,
+          `Teaching Assistant, System Commands (SE2001), IIT Madras BS programme`,
+          `Status: ${esc(PROFILE_CONFIG.availability)}`
+        ].join("\n")
       );
       return;
     }
@@ -169,7 +178,7 @@ export function renderTerminalView(main: HTMLElement): void {
     if (cmd === "uname") {
       appendBlock(
         trimmed,
-        `Linux ${esc(PROFILE_CONFIG.shellHost)} 6.12.14-lts1-arch #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux`
+        `Linux ${esc(PROFILE_CONFIG.shellHost)} x86_64 GNU/Linux`
       );
       return;
     }
@@ -187,19 +196,21 @@ export function renderTerminalView(main: HTMLElement): void {
       if (!target || target === "readme.md") {
         appendBlock(
           trimmed,
-          `${esc(PROFILE_CONFIG.displayName)} — ${esc(PROFILE_CONFIG.roleHeadline)}\n\n${esc(PROFILE_CONFIG.aboutP1)}\n\nLinks: ${esc(PROFILE_CONFIG.github)} · ${esc(PROFILE_CONFIG.email)}`
+          [
+            `${esc(PROFILE_CONFIG.displayName)} — ${esc(PROFILE_CONFIG.roleHeadline)}`,
+            `${esc(PROFILE_CONFIG.aboutLead)}`,
+            `Main project: Dex, an offline Linux voice assistant. Also cited-answer news RAG and fine-tuned transformers.`,
+            `${esc(PROFILE_CONFIG.availability)}. Contact details are on the Contact page.`
+          ].join("\n")
         );
       } else if (target === "dotfiles.conf") {
         appendBlock(
           trimmed,
           [
-            "# ~/dotfiles/arch-ml.conf",
-            "WM=hyprland",
-            "SHELL=/usr/bin/zsh",
-            "EDITOR=nvim",
-            "CONTAINER_ENGINE=podman-rootless",
-            "ML_ENV=nix-flake+cuda-12.6",
-            "FIREWALL=netguard-nft-atomic"
+            "# ~/dotfiles/workstation.conf",
+            "OS=CachyOS (Arch-based)",
+            "WM=Hyprland (Wayland)",
+            "SHELL=fish"
           ].join("\n")
         );
       } else if (target === ".secret-weave-notes") {
@@ -216,13 +227,15 @@ export function renderTerminalView(main: HTMLElement): void {
     if (cmd === "neofetch") {
       const partner = getSkillById(store.persisted.activePartnerId) || SKILL_DEX[0];
       const sprite = spriteToSvg(partner.sprite, partner.palette);
+      const spec = (label: string) => PROFILE_CONFIG.linuxSpecs.find((x) => x.label === label)?.value ?? "";
       const specs = [
-        `<strong style="color:var(--sodium);">${esc(PROFILE_CONFIG.handle)}@${esc(PROFILE_CONFIG.shellHost)}</strong>`,
+        `<strong style="color:var(--sodium);">${esc(SHELL_USER)}@${esc(PROFILE_CONFIG.shellHost)}</strong>`,
         `──────────────────────────────`,
-        `OS:       Arch Linux x86_64 (Kernel 6.12 LTS)`,
+        `OS:       ${esc(spec("Workstation OS"))}`,
+        `WM/Shell: ${esc(spec("Window & Shell"))}`,
         `Focus:    AI Engineering · Data Science · Linux`,
-        `Shell:    zsh 5.9 + tmux + neovim`,
-        `ML Stack: PyTorch · Polars · DuckDB · ONNX · Rust`,
+        `Stack:    ${esc(spec("Core Stack"))}`,
+        `On-device: ${esc(spec("On-device AI"))}`,
         `Partner:  ${esc(partner.dexNumber)} ${esc(partner.pokemonName)} (${esc(partner.skillName)})`,
         `SkillDex: ${store.persisted.caughtIds.length}/${SKILL_DEX.length} caught · ${store.persisted.discoveredEggs.length}/${EASTER_EGGS.length} hidden eggs`,
         `Status:   ${esc(PROFILE_CONFIG.availability)}`
@@ -410,7 +423,7 @@ export function renderTerminalView(main: HTMLElement): void {
 
       catchingBusy = true;
       const liveWrap = document.createElement("div");
-      liveWrap.innerHTML = `<div class="term-entry-cmd">${esc(PROFILE_CONFIG.handle)}@${esc(PROFILE_CONFIG.shellHost)}:~$ ${esc(trimmed)}</div><div class="term-entry-body"></div>`;
+      liveWrap.innerHTML = `<div class="term-entry-cmd">${esc(PROMPT)} ${esc(trimmed)}</div><div class="term-entry-body"></div>`;
       outputEl?.appendChild(liveWrap);
       const bodyEl = liveWrap.querySelector(".term-entry-body") as HTMLElement;
 
@@ -467,14 +480,14 @@ export function renderTerminalView(main: HTMLElement): void {
       return;
     }
 
-    appendBlock(trimmed, `zsh: command not found: ${esc(cmd)}. Type 'help' to see available commands.`);
+    appendBlock(trimmed, `fish: Unknown command: ${esc(cmd)}. Type 'help' to see available commands.`);
   }
 
   // Initial welcome boot banner
   updateStatus();
   appendBlock(
     null,
-    `Welcome to ${esc(PROFILE_CONFIG.heroWordmark)} Linux & Pokémon Shell.\nType <strong style="color:var(--sodium);">help</strong> for commands, <strong style="color:var(--sodium);">neofetch</strong> for workstation specs, or <strong style="color:var(--sodium);">scan</strong> to catch wild Skill Dex entries.`
+    `Welcome to the ${esc(PROFILE_CONFIG.heroWordmark)} shell: a fish-flavoured Linux and Pokémon terminal.\nType <strong style="color:var(--sodium);">help</strong> for commands, <strong style="color:var(--sodium);">neofetch</strong> for my workstation, or <strong style="color:var(--sodium);">scan</strong> to catch wild Skill Dex entries.`
   );
 
   // Run pending command if navigated from a Project or Skill Dex card
