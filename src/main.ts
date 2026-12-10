@@ -104,7 +104,7 @@ function initChrome(): void {
         <div class="col-1-5">
           <div>${svgBitmapText(PROFILE_CONFIG.heroWordmark, 3.2, TOKENS.sodium, { ariaHidden: true })}</div>
           <p class="t-small t-paper" style="margin-top:16px;max-width:40ch;">
-            ${esc(PROFILE_CONFIG.displayName)} — ${esc(PROFILE_CONFIG.roleHeadline)}. Built in Swiss neo-brutalist raster grid style with interactive Pokémon features.
+            ${esc(PROFILE_CONFIG.displayName)} — ${esc(PROFILE_CONFIG.roleHeadline)}. ${esc(PROFILE_CONFIG.availability)}.
           </p>
         </div>
 
@@ -117,6 +117,19 @@ function initChrome(): void {
         </div>
 
         <div class="col-9-12">
+          <div class="t-micro" style="margin-bottom:12px;">Links</div>
+          <ul style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+            ${[
+              ["GitHub", PROFILE_CONFIG.github],
+              ["LinkedIn", PROFILE_CONFIG.linkedin],
+              ["Kaggle", PROFILE_CONFIG.kaggle]
+            ]
+              .map(
+                ([label, url]) =>
+                  `<li><a class="btn-text t-small t-paper u-anim" href="https://${esc(url)}" target="_blank" rel="noopener">${label}</a></li>`
+              )
+              .join("")}
+          </ul>
           <div class="t-micro" style="margin-bottom:12px;">Utilities</div>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;">
             <button type="button" class="btn-text t-small t-paper u-anim" id="motion-toggle-footer" aria-pressed="true"></button>
@@ -129,7 +142,7 @@ function initChrome(): void {
       <div class="grid">
         <div class="col-full footer-bottom t-micro">
           <span>${esc(PROFILE_CONFIG.displayName)} · ${esc(PROFILE_CONFIG.university)}</span>
-          <span class="t-paper" style="opacity:0.75;">Swiss Neo-Brutalist Portfolio · Zero Rounded Corners</span>
+          <span class="t-paper" style="opacity:0.75;">Open to AI/ML, data and software internships</span>
         </div>
       </div>
     `;

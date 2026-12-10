@@ -174,13 +174,13 @@ export function renderHome(main: HTMLElement): void {
       <div class="grid">
         <p class="col-1-3 t-micro">(Next Steps)</p>
         <div class="col-5-12">
-          <h2 class="t-h2">Looking for an AI Engineer, Data Scientist, or Linux Systems intern?</h2>
+          <h2 class="t-h2">Hiring an AI/ML, data, or software intern?</h2>
           <p class="t-body" style="margin-top:16px;">
-            Explore the interactive Linux shell to run <span class="t-mono fw-600">neofetch</span> and catch missing Pokédex entries, or head straight to the contact sheet for coursework, links, and direct outreach.
+            I am open to AI/ML, data and software internships, and remote work is fine. Run <span class="t-mono fw-600">neofetch</span> in the terminal to see my setup, or go straight to the contact page for my email, coursework and links.
           </p>
           <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;">
-            <a class="btn-primary t-small" href="#/terminal"><span>Launch Linux &amp; Pokémon CLI</span></a>
-            <a class="btn-secondary t-small" href="#/contact">Recruiter &amp; Contact Sheet</a>
+            <a class="btn-primary t-small" href="#/terminal"><span>Open the Terminal</span></a>
+            <a class="btn-secondary t-small" href="#/contact">Contact &amp; Profile</a>
           </div>
         </div>
       </div>
@@ -221,7 +221,7 @@ export function renderHome(main: HTMLElement): void {
     const eCount = store.persisted.discoveredEggs.length;
 
     const statsData = [
-      { val: PROJECTS.length, label: "shipped builds" },
+      { val: PROJECTS.length, label: "projects built" },
       { val: DOMAINS.length, label: "core domains" },
       { val: SKILL_DEX.length, label: "skill dex entries" },
       { val: cCount, label: "party caught" },
@@ -514,28 +514,28 @@ function initPosterWall(): void {
   const CHIPS_LEFT = {
     tl: [
       { text: `${PROFILE_CONFIG.heroWordmark} · LINUX LAB`, indent: 0 },
-      { text: "Arch Linux 6.12 · Hyprland", indent: 1 },
-      { text: "Declarative Nix flakes &", indent: 0 },
-      { text: "rootless Podman containers", indent: 2 }
+      { text: "CachyOS · Hyprland · fish", indent: 1 },
+      { text: "Offline voice assistant,", indent: 0 },
+      { text: "C++20 · Qt6 · llama.cpp", indent: 2 }
     ],
     mr: [
       { text: "AI & DATA SCIENCE STACK", indent: 1 },
-      { text: "PyTorch · Polars · DuckDB", indent: 0 },
-      { text: "ONNX INT8 local inference", indent: 2 }
+      { text: "PyTorch · Transformers · LoRA", indent: 0 },
+      { text: "RAG with ChromaDB & FAISS", indent: 2 }
     ],
     bl: [
-      { text: "CUSTOM CLI UTILITIES", indent: 1 },
-      { text: "Rust Ratatui · POSIX sh", indent: 0 },
-      { text: "Zero-bloat systems craft", indent: 2 }
+      { text: "MY OWN LINUX TOOLS", indent: 1 },
+      { text: "Arch & Hyprland scripts", indent: 0 },
+      { text: "Built for my own desktop", indent: 2 }
     ]
   };
 
   const CHIPS_RIGHT = {
     tl: [
       { text: "SKILL POKÉDEX · 12 ENTRIES", indent: 0 },
-      { text: "Psychic: ML & RAG engines", indent: 1 },
-      { text: "Grass: Data & Forecasting", indent: 0 },
-      { text: "Electric: Linux & nftables", indent: 2 }
+      { text: "Psychic: LLM & RAG systems", indent: 1 },
+      { text: "Grass: Data & Evaluation", indent: 0 },
+      { text: "Electric: Linux & C++ systems", indent: 2 }
     ],
     mr: [
       { text: "INTERACTIVE CLI TERMINAL", indent: 1 },
