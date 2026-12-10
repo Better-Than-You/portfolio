@@ -403,22 +403,22 @@ function initFeaturedProjectsPreview(): void {
   const groups: Array<{ num: string; title: string; subtitle: string; domainFilter: DomainId; items: typeof PROJECTS }> = [
     {
       num: "01",
-      title: "AI & Machine Learning",
-      subtitle: "RAG, quantization & CUDA profiling",
+      title: "AI & LLM Systems",
+      subtitle: "Cited news RAG & transformer question answering",
       domainFilter: "ml",
       items: PROJECTS.filter((p) => p.domain === "ml")
     },
     {
       num: "02",
-      title: "Data Science & Analytics",
-      subtitle: "Drift detection, GNNs & log mining",
+      title: "Data Science & Evaluation",
+      subtitle: "Seeded benchmarks & policy tuning",
       domainFilter: "data",
       items: PROJECTS.filter((p) => p.domain === "data")
     },
     {
       num: "03",
-      title: "Linux Systems & CLI Tools",
-      subtitle: "Nix, nftables, Rust TUIs & POSIX shell",
+      title: "Linux Systems & Full-Stack",
+      subtitle: "Offline C++ voice launcher, Flask, React & Vue apps",
       domainFilter: "linux",
       items: PROJECTS.filter((p) => p.domain === "linux" || p.domain === "tools").slice(0, 4)
     }

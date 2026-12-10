@@ -109,9 +109,9 @@ export interface DomainConfig {
 export const DOMAINS: DomainConfig[] = [
   {
     id: "ml",
-    label: "Machine Learning",
+    label: "AI & LLM Systems",
     pokemonType: "Psychic",
-    desc: "Retrieval pipelines, quantized LLM evaluation, CUDA profiling, and sequence embeddings.",
+    desc: "Cited news RAG with hybrid search and reranking, plus fine-tuned BERT, RoBERTa and DeBERTa question answering.",
     colA: "#F3ACF0",
     colB: "#FF5A36",
     band: "#F3ACF0",
@@ -119,9 +119,9 @@ export const DOMAINS: DomainConfig[] = [
   },
   {
     id: "data",
-    label: "Data Science",
+    label: "Data Science & Evaluation",
     pokemonType: "Grass",
-    desc: "Drift detection, spatio-temporal forecasting, Polars ETL, and statistical anomaly modeling.",
+    desc: "Seeded benchmark harnesses, held-out validation, and simulation-driven policy tuning.",
     colA: "#18B47E",
     colB: "#2370E8",
     band: "#18B47E",
@@ -129,9 +129,9 @@ export const DOMAINS: DomainConfig[] = [
   },
   {
     id: "linux",
-    label: "Linux Systems",
+    label: "Linux & C++ Systems",
     pokemonType: "Electric",
-    desc: "Declarative Arch/NixOS workstations, nftables firewalls, systemd hardening, and homelab ops.",
+    desc: "Offline C++20/Qt6 voice tooling on Arch and Hyprland, plus teaching Linux commands as a TA.",
     colA: "#2370E8",
     colB: "#F3ACF0",
     band: "#A98BF7",
@@ -139,9 +139,9 @@ export const DOMAINS: DomainConfig[] = [
   },
   {
     id: "tools",
-    label: "CLI & Dev Tools",
+    label: "Full-Stack & Automation",
     pokemonType: "Steel",
-    desc: "Rust eBPF terminal monitors, POSIX dotfile orchestrators, and reproducible ML CLIs.",
+    desc: "React, Vue and Flask apps with Redis caching, Celery jobs, and n8n workflows driving a local LLM.",
     colA: "#F5B700",
     colB: "#FF5A36",
     band: "#F5B700",
