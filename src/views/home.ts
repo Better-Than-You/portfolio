@@ -137,7 +137,7 @@ export function renderHome(main: HTMLElement): void {
     <section class="sec" id="pokedex-preview" data-surface="sodium" data-section="pokedex">
       <div class="grid">
         <p class="col-1-3 t-micro">(Skill &amp; Tool Pokédex)</p>
-        <h2 class="col-5-12 t-h2 reveal-text">Core libraries, daemons, and languages rated with base stats.</h2>
+        <h2 class="col-5-12 t-h2 reveal-text">Tools and skills from my six projects, self-rated with base stats.</h2>
         <div class="col-full pokedex-preview-grid" id="home-pokedex-grid"></div>
         <div class="col-full" style="margin-top:36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;">
           <a class="btn-primary t-small" href="#/pokedex"><span>Open Full Skill Pokédex (${SKILL_DEX.length})</span></a>

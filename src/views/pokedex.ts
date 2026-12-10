@@ -16,7 +16,7 @@ export function renderPokedexView(main: HTMLElement): void {
         <div class="col-5-12">
           <h1 class="t-h1" tabindex="-1">Engineering Stack Dex</h1>
           <p class="t-body" style="margin-top:14px;">
-            Every core AI framework, data tool, and Linux subsystem mapped to a pixel-rendered Pokémon entry with base stats and type matchups. Catch wild entries inside the <a class="u-anim fw-600" href="#/terminal">CLI Terminal</a> to unlock them as your active roaming partner.
+            The skills behind my six projects, each mapped to a pixel-rendered Pokémon entry with self-rated base stats and type matchups. Catch wild entries inside the <a class="u-anim fw-600" href="#/terminal">CLI Terminal</a> to unlock them as your active roaming partner.
           </p>
         </div>
       </div>

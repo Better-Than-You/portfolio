@@ -28,7 +28,7 @@ Every checkbox is one commit on `main`, made by a subagent ([H] Haiku for mechan
 ## 4. Skill Dex (skill-dex)
 
 - [x] 4.1 [S] Remap the 12 `SKILL_DEX` entries per the design table, keeping sprites, palettes and types; verify every `relatedProjectIds` exists with a node check — `feat(skill-dex): map entries to real skills`
-- [ ] 4.2 [S] Add a "self-rated" note to the Dex modal and update the home Dex preview heading — `feat(skill-dex): self-rated note and heading`
+- [x] 4.2 [S] Add a "self-rated" note to the Dex modal and update the home Dex preview heading — `feat(skill-dex): self-rated note and heading`
 
 ## 5. Terminal (cli-terminal)
 

@@ -87,6 +87,7 @@ export function openSkillModal(skillId: string): void {
                 ${renderStatBar("Production", skill.baseStats.production)}
                 ${renderStatBar("Tooling Speed", skill.baseStats.speed)}
               </div>
+              <p class="t-micro t-muted" style="margin-top:10px;">Base stats are self-rated.</p>
             </div>
             ${
               related.length > 0
