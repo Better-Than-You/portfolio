@@ -41,7 +41,7 @@ const row = (p: (typeof PROJECTS)[number]) => {
 document.querySelector("#app")!.innerHTML = `
 <header class="top wrap">
   <a class="brand" href="#main">${esc(P.displayName)}</a>
-  <nav aria-label="Sections"><a href="#departures">Projects</a><a href="#route">Skills</a><a href="#enquiry">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#departures">Projects</a><a href="#route">Skills</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="main" tabindex="-1">
   <section class="ticket wrap" aria-labelledby="who">
@@ -83,10 +83,10 @@ document.querySelector("#app")!.innerHTML = `
     <p class="course"><span>Coursework</span>${P.coursework.map(esc).join(" · ")}</p>
   </section>
 
-  <section id="enquiry" class="enquiry wrap" aria-labelledby="enq-h">
-    <h2 id="enq-h">Enquiry</h2>
+  <section id="contact" class="enquiry wrap" aria-labelledby="enq-h">
+    <h2 id="enq-h">Contact</h2>
     <a class="mail" href="mailto:${esc(P.email)}">${esc(P.email).replace("@", "<wbr>@")}</a>
-    <p class="where">${esc(P.location)} · ${esc(P.availability)}</p>
+    <p class="where">${esc(P.availability)}</p>
     <ul class="contacts">
       <li><span>GitHub</span>${ext(url(P.github), P.github)}</li>
       <li><span>LinkedIn</span>${ext(url(P.linkedin), P.linkedin)}</li>

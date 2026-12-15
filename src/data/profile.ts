@@ -13,7 +13,6 @@ export interface ProfileConfig {
   university: string;
   degree: string;
   graduationYear: string;
-  location: string;
   availability: string;
   email: string;
   github: string;
@@ -39,7 +38,6 @@ export const PROFILE_CONFIG: ProfileConfig = {
   university: "IIT Madras",
   degree: "BS in Data Science and Applications",
   graduationYear: "2024 – present",
-  location: "Baruipur, West Bengal, India · Open to remote",
   availability: "Open to AI/ML, data and software internships",
   email: "sujatrochakraborty99@gmail.com",
   github: "github.com/Better-Than-You",
