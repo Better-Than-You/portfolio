@@ -70,7 +70,7 @@ document.querySelector("#app")!.innerHTML = `
 
   <section class="about wrap" aria-label="About">
     <p>${esc(P.aboutP1)}</p>
-    <p>I am a Teaching Assistant for System Commands (SE2001) in the IIT Madras BS programme, where I help 10+ students with Linux, VMs, shell and regex. I am looking for AI/ML, data and software internships.</p>
+    <p>I am a Teaching Assistant for System Commands (SE2001) in the IIT Madras BS programme, where I teach classes for the whole batch of 50+ students and personally mentor 10+ of them on Linux, VMs, shell and regex. I am looking for AI/ML, data and software internships.</p>
   </section>
 
   <section id="route" class="route wrap" aria-labelledby="route-h">
