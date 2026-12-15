@@ -71,7 +71,7 @@ export const PROFILE_CONFIG: ProfileConfig = {
     { left: "Fine-tuning transformers", right: "and testing them honestly." }
   ],
   heroFinal: "Offline voice assistant · Cited-answer RAG · Fine-tuned transformers · Linux tools.",
-  aboutLead: "Data Science student at IIT Madras who builds AI that runs offline and tools that run on Linux.",
+  aboutLead: "My code has no bugs, but unexpected plot twists.",
   aboutP1:
     "I build models end to end, from fine-tuning transformers in PyTorch to running speech and language models offline in C++. My main project is Dex, a Linux voice assistant that does speech-to-text and a small LLM on the device. I also build RAG that answers news questions with citations, and I write my own Arch and Hyprland tools, like a screenshot-to-text tool and a cache-based file search.",
   aboutP2:
